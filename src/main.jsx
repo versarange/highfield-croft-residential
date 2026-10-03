@@ -1,60 +1,981 @@
-import React,{useEffect,useMemo,useState} from 'react';
-import {createRoot} from 'react-dom/client';
+import React, { useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const demo='Demonstration Project — Concept created by VersaRange Digital';
-const images={
-  hero:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=82',
-  vicarage:'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=82',
-  chapel:'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=82',
-  cottage:'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=82',
-  interior:'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=82',
-  garden:'https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=1200&q=82',
-  street:'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=82'
+const demonstration =
+  'Demonstration Project — Concept created by VersaRange Digital';
+
+const images = {
+  hero: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=82',
+  vicarage:
+    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=82',
+  chapel:
+    'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=82',
+  cottage:
+    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=82',
+  interior:
+    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=82',
+  garden:
+    'https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=1200&q=82',
+  street:
+    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=82',
 };
-const properties=[
- {id:'old-vicarage-lane',name:'The Old Vicarage Lane',area:'Guildford',price:'£1,450,000',beds:5,baths:3,img:images.vicarage,tag:'Demonstration property'},
- {id:'chapel-row',name:'Chapel Row',area:'Godalming',price:'£925,000',beds:4,baths:2,img:images.chapel,tag:'Demonstration property'},
- {id:'hartfield-cottage',name:'Hartfield Cottage',area:'Cranleigh',price:'£695,000',beds:3,baths:2,img:images.cottage,tag:'Demonstration property'}
-];
-const areas=['Guildford','Godalming','Cranleigh','Shalford','Compton'];
-const journal=[
- {cat:'Property Guides',title:'Preparing a home for its next chapter',text:'A calm, practical guide to presenting a property for sale or letting.',img:images.interior},
- {cat:'Local Guides',title:'A considered weekend in Guildford',text:'A fictional editorial guide to streets, spaces and places around Guildford.',img:images.street},
- {cat:'Market Insights',title:'Understanding your next move',text:'A demonstration article showing how editorial property content can be structured.',img:images.garden}
+
+const properties = [
+  {
+    id: 'old-vicarage-lane',
+    name: 'The Old Vicarage Lane',
+    area: 'Guildford',
+    price: 1450000,
+    beds: 5,
+    baths: 3,
+    img: images.vicarage,
+  },
+  {
+    id: 'chapel-row',
+    name: 'Chapel Row',
+    area: 'Godalming',
+    price: 925000,
+    beds: 4,
+    baths: 2,
+    img: images.chapel,
+  },
+  {
+    id: 'hartfield-cottage',
+    name: 'Hartfield Cottage',
+    area: 'Cranleigh',
+    price: 695000,
+    beds: 3,
+    baths: 2,
+    img: images.cottage,
+  },
 ];
 
-function path(){return window.location.hash.replace(/^#/,'')||'/'}
-function navigate(to){window.location.hash=to;window.scrollTo({top:0,behavior:'instant'})}
-function App(){const [route,setRoute]=useState(path());useEffect(()=>{const f=()=>setRoute(path());addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);return <><Header/><main>{route==='/'?<Home/>:<Page route={route}/>}</main><Footer/></>}
-function Header(){const [open,setOpen]=useState(false);return <header className="site-header"><a className="brand" href="#/" onClick={()=>setOpen(false)}><span>HIGHFIELD &amp; CROFT</span><small>RESIDENTIAL</small></a><button className="menu-btn" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Close':'Menu'}</button><nav className={open?'nav open':'nav'} aria-label="Main navigation"><a href="#/buy" onClick={()=>setOpen(false)}>Buy</a><a href="#/sell" onClick={()=>setOpen(false)}>Sell</a><a href="#/let" onClick={()=>setOpen(false)}>Let</a><a href="#/areas" onClick={()=>setOpen(false)}>Areas</a><a href="#/journal" onClick={()=>setOpen(false)}>Journal</a><a href="#/about" onClick={()=>setOpen(false)}>About</a><a className="nav-cta" href="#/valuation" onClick={()=>setOpen(false)}>Request a Valuation</a></nav></header>}
-function DemoBar(){return <div className="demo-bar">{demo}</div>}
-function Home(){return <><DemoBar/><Hero/><SearchPanel/><section className="section"><SectionIntro eyebrow="Selected homes" title="Properties, presented with clarity." action="View all properties" href="/buy"/><div className="property-grid">{properties.map(p=><PropertyCard key={p.id} p={p}/>)}</div></section><Why/><section className="editorial-panels"><EditorialCard title="Buy" text="Find a home that feels right for the next chapter." img={images.interior} href="/buy"/><EditorialCard title="Sell" text="A thoughtful approach to presenting your property." img={images.garden} href="/sell"/><EditorialCard title="Let" text="Considered letting support, from first conversation onwards." img={images.street} href="/let"/></section><Areas/><Valuation/><Journal/><FinalCTA/></>}
-function Hero(){return <section className="hero"><div className="hero-media"><video autoPlay muted loop playsInline poster={images.hero} aria-hidden="true"><source src="/assets/hero.mp4" type="video/mp4"/></video><div className="hero-fallback" style={{backgroundImage:`url(${images.hero})`}}/></div><div className="hero-overlay"/><div className="hero-content"><p className="eyebrow">Guildford &amp; Surrey</p><h1>Property,<br/><em>thoughtfully</em> represented.</h1><p>Homes across Guildford and Surrey, presented with clarity, care and a modern approach.</p><div className="actions"><a className="btn light" href="#/buy">Explore Properties</a><a className="text-link light-text" href="#/valuation">Request a Valuation <span>↗</span></a></div></div><div className="hero-scroll">Scroll to explore <span>↓</span></div></section>}
-function SearchPanel(){const [mode,setMode]=useState('Buy');const [location,setLocation]=useState('');const [type,setType]=useState('Any property');return <section className="search-wrap"><div className="search-panel"><div className="tabs"><button className={mode==='Buy'?'active':''} onClick={()=>setMode('Buy')}>Buy</button><button className={mode==='Rent'?'active':''} onClick={()=>setMode('Rent')}>Rent</button></div><div className="fields"><label>Location<input value={location} onChange={e=>setLocation(e.target.value)} placeholder="Guildford or area"/></label><label>Property Type<select value={type} onChange={e=>setType(e.target.value)}><option>Any property</option><option>House</option><option>Apartment</option><option>Cottage</option></select></label><label>Minimum Price<select><option>No minimum</option><option>£500,000</option><option>£750,000</option><option>£1,000,000</option></select></label><label>Maximum Price<select><option>No maximum</option><option>£750,000</option><option>£1,000,000</option><option>£1,500,000</option></select></label><label>Bedrooms<select><option>Any</option><option>3+</option><option>4+</option><option>5+</option></select></label><button className="btn dark" onClick={()=>navigate('/buy')}>Search Properties</button></div><a className="view-all" href="#/buy">View all properties <span>→</span></a></div></section>}
-function SectionIntro({eyebrow,title,action,href}){return <div className="section-intro"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div>{action&&<a className="text-link" href={`#${href}`}>{action} <span>↗</span></a>}</div>}
-function PropertyCard({p}){return <article className="property-card"><a href={`#/property/${p.id}`}><div className="image-wrap"><img src={p.img} alt={`${p.name}, fictional demonstration property`} loading="lazy"/><span>{p.tag}</span></div><div className="property-info"><div><h3>{p.name}</h3><p>{p.area}</p></div><strong>{p.price}</strong></div><div className="property-meta"><span>{p.beds} bedrooms</span><span>{p.baths} bathrooms</span><span>View property ↗</span></div></a></article>}
-function Why(){return <section className="why section-dark"><div className="why-copy"><p className="eyebrow">Our approach</p><h2>A quieter, more considered way to move.</h2><p>Highfield &amp; Croft is a fictional demonstration concept built around a simple idea: property should feel personal, clear and carefully represented.</p></div><div className="principles">{[['01','Thoughtful representation'],['02','Clarity and care'],['03','A modern approach']].map(x=><div className="principle" key={x[0]}><span>{x[0]}</span><h3>{x[1]}</h3><i>↗</i></div>)}</div></section>}
-function EditorialCard({title,text,img,href}){return <a className="editorial-card" href={`#${href}`}><img src={img} alt={`${title} editorial demonstration imagery`} loading="lazy"/><div className="editorial-overlay"/><div className="editorial-copy"><p className="eyebrow">Highfield &amp; Croft</p><h2>{title}</h2><p>{text}</p><span>Explore {title} ↗</span></div></a>}
-function Areas(){return <section className="areas section"><div className="area-image"><img src={images.street} alt="Fictional Surrey residential streetscape" loading="lazy"/></div><div className="area-copy"><p className="eyebrow">Local perspective</p><h2>Guildford &amp; Surrey</h2><p>Explore a demonstration editorial view of the places around Guildford and Surrey that shape the character of the area.</p><div className="area-list">{areas.map((a,i)=><a key={a} href="#/areas">0{i+1}<span>{a}</span><b>↗</b></a>)}</div><a className="text-link" href="#/areas">Explore the area guide <span>↗</span></a></div></section>}
-function Valuation(){return <section className="valuation"><div><p className="eyebrow">Your next move</p><h2>Considering your next move?</h2><p>Start with a conversation about your property and your plans.</p></div><a className="btn light" href="#/valuation">Request a Valuation</a></section>}
-function Journal(){return <section className="section journal"><SectionIntro eyebrow="The Journal" title="Useful perspective, thoughtfully written." action="View Journal" href="/journal"/><div className="journal-grid">{journal.map(j=><article className="journal-card" key={j.title}><a href="#/journal"><img src={j.img} alt="" loading="lazy"/><div><p>{j.cat}</p><h3>{j.title}</h3><span>{j.text}</span><b>Read article ↗</b></div></a></article>)}</div></section>}
-function FinalCTA(){return <section className="final-cta"><p className="eyebrow">Highfield &amp; Croft Residential</p><h2>Find your place in Surrey.</h2><div className="actions"><a className="btn light" href="#/buy">Explore Properties</a><a className="text-link light-text" href="#/valuation">Request a Valuation <span>↗</span></a></div></section>}
-function Footer(){return <footer><div className="footer-brand"><h2>HIGHFIELD &amp; CROFT</h2><p>RESIDENTIAL</p><span>Guildford &amp; Surrey</span></div><div className="footer-links"><div><b>Explore</b><a href="#/buy">Buy</a><a href="#/sell">Sell</a><a href="#/let">Let</a><a href="#/areas">Areas</a></div><div><b>Company</b><a href="#/about">About</a><a href="#/journal">Journal</a><a href="#/contact">Contact</a><a href="#/valuation">Valuation</a></div><div><b>Information</b><a href="#/privacy">Privacy</a><a href="#/cookies">Cookies</a><a href="#/terms">Terms</a></div></div><div className="footer-bottom"><span>{demo}</span><span>Fictional demonstration website</span></div></footer>}
-function Page({route}){if(route.startsWith('/property/')){const id=route.split('/')[2];const p=properties.find(x=>x.id===id)||properties[0];return <PropertyDetail p={p}/>};const data={
- '/buy':['Buy','Find a home that feels right for the next chapter.','Explore fictional demonstration properties across Guildford & Surrey.'],
- '/sell':['Sell','A thoughtful approach to presenting your property.','Start with a conversation about your property and your plans.'],
- '/let':['Let','Considered letting support, from first conversation onwards.','A fictional demonstration of a clear, modern letting journey.'],
- '/areas':['Guildford & Surrey','A local perspective, thoughtfully presented.','Explore demonstration area guides for Guildford, Godalming, Cranleigh, Shalford and Compton.'],
- '/about':['About Highfield & Croft','Property, thoughtfully represented.','A fictional estate-agent concept created to demonstrate premium digital experience.'],
- '/contact':['Contact','Let’s start a conversation.','This is a demonstration enquiry flow; no real agency receives submissions.'],
- '/valuation':['Request a Valuation','Considering your next move?','Start with a conversation about your property and your plans.'],
- '/journal':['The Journal','Useful perspective, thoughtfully written.','Demonstration editorial content across property, local guides and market insights.'],
- '/privacy':['Privacy','A demonstration privacy page.','This fictional website does not represent a live estate agency or collect real client data.'],
- '/cookies':['Cookies','A demonstration cookies page.','This page is included as part of the website concept.'],
- '/terms':['Terms','A demonstration terms page.','This fictional site is created for presentation purposes only.']};const d=data[route];if(!d)return <SimplePage title="Page not found" text="The requested demonstration page does not exist."/>;return <><DemoBar/><section className="page-hero"><p className="eyebrow">Highfield &amp; Croft Residential</p><h1>{d[0]}</h1><p>{d[1]}</p></section>{route==='/buy'?<section className="section"><SectionIntro eyebrow="Demonstration properties" title="Selected homes."/><div className="property-grid">{properties.map(p=><PropertyCard key={p.id} p={p}/>)}</div></section>:route==='/valuation'||route==='/contact'?<EnquiryForm title={d[0]} intro={d[2]}/>:route==='/areas'?<Areas/>:route==='/journal'?<Journal/>:<section className="copy-page"><p>{d[2]}</p><p>{demo}. All properties, people, prices and content on this site are fictional demonstration content and should not be interpreted as real listings, claims or transactions.</p></section>}</>}
-function PropertyDetail({p}){return <><DemoBar/><section className="detail-hero"><img src={p.img} alt={`${p.name}, fictional demonstration property`}/><div><p className="eyebrow">Fictional demonstration property</p><h1>{p.name}</h1><p>{p.area}</p><strong>{p.price}</strong></div></section><section className="detail-body"><div><p className="eyebrow">Property overview</p><h2>A considered home, presented for demonstration.</h2><p>This property is fictional demonstration content created for the Highfield &amp; Croft Residential concept. It does not represent a real listing or transaction.</p><div className="detail-stats"><b>{p.beds}<span>Bedrooms</span></b><b>{p.baths}<span>Bathrooms</span></b><b>—<span>Tenure</span></b></div><h3>Key features</h3><ul><li>Editorial property presentation</li><li>Fictional Surrey residential setting</li><li>Demonstration enquiry journey</li></ul></div><div className="side-card"><p>Interested in this demonstration property?</p><a className="btn dark" href="#/contact">Make an enquiry</a></div></section></>}
-function EnquiryForm({title,intro}){const [sent,setSent]=useState(false);return <section className="form-section"><div className="form-intro"><p className="eyebrow">Demonstration enquiry</p><h2>{title}</h2><p>{intro}</p></div>{sent?<div className="success"><h3>Thank you.</h3><p>This demonstration form has been completed locally. No real agency receives this submission.</p><button className="text-link" onClick={()=>setSent(false)}>Submit another ↗</button></div>:<form onSubmit={e=>{e.preventDefault();setSent(true)}}><label>Name<input required name="name"/></label><label>Email<input required type="email" name="email"/></label><label>Phone<input name="phone"/></label><label>Message<textarea required name="message" rows="6"/></label><button className="btn dark" type="submit">Send Enquiry</button></form>}</section>}
-function SimplePage({title,text}){return <><DemoBar/><section className="page-hero"><p className="eyebrow">Highfield &amp; Croft Residential</p><h1>{title}</h1><p>{text}</p></section></>}
+const journal = [
+  {
+    category: 'Property Guides',
+    title: 'Preparing a home for its next chapter',
+    text: 'A calm, practical guide to presenting a property for sale or letting.',
+    img: images.interior,
+    href: '/property-guides',
+  },
+  {
+    category: 'Local Guides',
+    title: 'A considered weekend in Guildford',
+    text: 'A fictional editorial guide to places around Guildford.',
+    img: images.street,
+    href: '/local-guides',
+  },
+  {
+    category: 'Market Insights',
+    title: 'Understanding your next move',
+    text: 'A demonstration of how property editorial content can be structured.',
+    img: images.garden,
+    href: '/market-insights',
+  },
+];
 
-createRoot(document.getElementById('root')).render(<App/>);
+const pageCopy = {
+  '/buy': {
+    title: 'Buy',
+    heading: 'Find a home that feels right for the next chapter.',
+    intro: 'Explore the fictional demonstration properties in this concept.',
+  },
+  '/sell': {
+    title: 'Sell',
+    heading: 'A thoughtful approach to presenting your property.',
+    intro:
+      'This demonstration concept shows a considered selling journey without making real agency or service claims.',
+  },
+  '/let': {
+    title: 'Let',
+    heading: 'A considered letting journey.',
+    intro:
+      'Explore the fictional letting concept. No rental listings or real agency services are represented.',
+  },
+  '/letting-services': {
+    title: 'Letting Services',
+    heading: 'Letting, clearly considered.',
+    intro:
+      'A demonstration overview of how letting information could be presented. No real service or tenancy is offered.',
+  },
+  '/areas': {
+    title: 'Guildford & Surrey',
+    heading: 'A local perspective, thoughtfully presented.',
+    intro:
+      'Explore fictional editorial pages for Guildford and the supplied demonstration property locations.',
+  },
+  '/guildford': {
+    title: 'Guildford',
+    heading: 'A demonstration guide to Guildford.',
+    intro:
+      'A fictional editorial page created to show how a local area guide could be presented.',
+  },
+  '/surrey-area-guide': {
+    title: 'Surrey Area Guide',
+    heading: 'A considered introduction to Surrey.',
+    intro:
+      'A fictional area-guide page for the Highfield & Croft Residential concept.',
+  },
+  '/godalming': {
+    title: 'Godalming',
+    heading: 'A demonstration guide to Godalming.',
+    intro:
+      'A fictional editorial page connected to a demonstration property location.',
+  },
+  '/cranleigh': {
+    title: 'Cranleigh',
+    heading: 'A demonstration guide to Cranleigh.',
+    intro:
+      'A fictional editorial page connected to a demonstration property location.',
+  },
+  '/about': {
+    title: 'About Highfield & Croft',
+    heading: 'Property, thoughtfully represented.',
+    intro:
+      'Highfield & Croft Residential is a fictional estate-agent concept created to demonstrate a digital experience.',
+  },
+  '/journal': {
+    title: 'The Journal',
+    heading: 'Useful perspective, thoughtfully written.',
+    intro:
+      'Demonstration editorial content across property guides, local guides and market insights.',
+  },
+  '/property-guides': {
+    title: 'Property Guides',
+    heading: 'A little clarity for your next move.',
+    intro:
+      'Fictional demonstration articles about presenting a home and planning a move.',
+  },
+  '/local-guides': {
+    title: 'Local Guides',
+    heading: 'A sense of place, thoughtfully explored.',
+    intro:
+      'Fictional editorial examples connected to the locations named in this demonstration.',
+  },
+  '/market-insights': {
+    title: 'Market Insights',
+    heading: 'A clear view of the questions that matter.',
+    intro:
+      'A demonstration editorial category. No real market data, forecasts or performance claims are presented.',
+  },
+  '/contact': {
+    title: 'Contact',
+    heading: 'Let’s start a conversation.',
+    intro:
+      'This demonstration enquiry is processed locally in your browser. No agency receives a submission.',
+  },
+  '/valuation': {
+    title: 'Request a Valuation',
+    heading: 'Considering your next move?',
+    intro:
+      'Use this demonstration form to explore a valuation enquiry journey. It does not provide a real valuation.',
+  },
+  '/privacy': {
+    title: 'Privacy',
+    heading: 'A demonstration privacy page.',
+    intro:
+      'This fictional concept does not send form submissions to an agency or operate a customer database.',
+  },
+  '/cookies': {
+    title: 'Cookies',
+    heading: 'A demonstration cookies page.',
+    intro:
+      'This demonstration site does not use analytics or advertising cookies.',
+  },
+  '/terms': {
+    title: 'Terms',
+    heading: 'Demonstration terms.',
+    intro:
+      'This fictional website is a concept created by VersaRange Digital. It does not offer real properties or agency services.',
+  },
+};
+
+function readLocation() {
+  const value =
+    window.location.hash.slice(1) ||
+    `${window.location.pathname}${window.location.search}`;
+  const separator = value.indexOf('?');
+  const path = separator === -1 ? value : value.slice(0, separator);
+  const query = separator === -1 ? '' : value.slice(separator + 1);
+  return {
+    path: path && path !== '/index.html' ? path : '/',
+    params: new URLSearchParams(query),
+  };
+}
+
+function navigate(destination) {
+  window.location.hash = destination;
+}
+
+function App() {
+  const [location, setLocation] = useState(readLocation);
+
+  useEffect(() => {
+    const updateLocation = () => {
+      setLocation(readLocation());
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    };
+    window.addEventListener('hashchange', updateLocation);
+    return () => window.removeEventListener('hashchange', updateLocation);
+  }, []);
+
+  useEffect(() => {
+    const title =
+      location.path === '/'
+        ? 'Highfield & Croft Residential | Guildford & Surrey'
+        : `${pageCopy[location.path]?.title ?? 'Page not found'} | Highfield & Croft Residential`;
+    document.title = title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.content = `${title}. ${demonstration}.`;
+    }
+  }, [location.path]);
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main-content">
+        {location.path === '/' ? (
+          <Home />
+        ) : location.path === '/property-search' ? (
+          <PropertySearch params={location.params} />
+        ) : location.path.startsWith('/property/') ? (
+          <PropertyDetail id={location.path.split('/')[2]} />
+        ) : (
+          <ContentPage path={location.path} />
+        )}
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className="site-header">
+      <a className="brand" href="#/" onClick={closeMenu} aria-label="Highfield & Croft Residential home">
+        <span>HIGHFIELD &amp; CROFT</span>
+        <small>RESIDENTIAL</small>
+      </a>
+      <button
+        className="menu-btn"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? 'Close' : 'Menu'}
+      </button>
+      <nav
+        id="primary-navigation"
+        className={menuOpen ? 'nav open' : 'nav'}
+        aria-label="Main navigation"
+      >
+        <a href="#/buy" onClick={closeMenu}>Buy</a>
+        <a href="#/sell" onClick={closeMenu}>Sell</a>
+        <a href="#/let" onClick={closeMenu}>Let</a>
+        <a href="#/areas" onClick={closeMenu}>Areas</a>
+        <a href="#/journal" onClick={closeMenu}>Journal</a>
+        <a href="#/about" onClick={closeMenu}>About</a>
+        <a className="nav-cta" href="#/valuation" onClick={closeMenu}>
+          Request a Valuation
+        </a>
+      </nav>
+    </header>
+  );
+}
+
+function DemoBar() {
+  return <div className="demo-bar">{demonstration}</div>;
+}
+
+function Home() {
+  return (
+    <>
+      <DemoBar />
+      <Hero />
+      <SearchPanel />
+      <section className="section" aria-labelledby="featured-heading">
+        <SectionIntro
+          eyebrow="Selected homes"
+          title="Properties, presented with clarity."
+          action="View all properties"
+          href="/buy"
+          headingId="featured-heading"
+        />
+        <div className="property-grid">
+          {properties.map((property) => (
+            <PropertyCard key={property.id} property={property} />
+          ))}
+        </div>
+      </section>
+      <Why />
+      <section className="editorial-panels" aria-label="Ways we can help">
+        <EditorialCard
+          title="Buy"
+          text="Find a home that feels right for the next chapter."
+          img={images.interior}
+          href="/buy"
+        />
+        <EditorialCard
+          title="Sell"
+          text="A thoughtful approach to presenting your property."
+          img={images.garden}
+          href="/sell"
+        />
+        <EditorialCard
+          title="Let"
+          text="Considered letting support, from first conversation onwards."
+          img={images.street}
+          href="/let"
+        />
+      </section>
+      <Areas />
+      <Valuation />
+      <JournalSection />
+      <FinalCTA />
+    </>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" aria-labelledby="hero-heading">
+      <div className="hero-media">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={images.hero}
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/assets/hero.mp4" type="video/mp4" />
+        </video>
+        <div
+          className="hero-fallback"
+          style={{ backgroundImage: `url("${images.hero}")` }}
+          aria-hidden="true"
+        />
+      </div>
+      <div className="hero-overlay" />
+      <div className="hero-content">
+        <p className="eyebrow">Guildford &amp; Surrey</p>
+        <h1 id="hero-heading">
+          Property,
+          <br />
+          <em>thoughtfully</em> represented.
+        </h1>
+        <p>
+          Homes across Guildford and Surrey, presented with clarity, care and a
+          modern approach.
+        </p>
+        <div className="actions">
+          <a className="btn light" href="#/buy">Explore Properties</a>
+          <a className="text-link light-text" href="#/valuation">
+            Request a Valuation <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <div className="hero-scroll" aria-hidden="true">
+        Scroll to explore <span>↓</span>
+      </div>
+    </section>
+  );
+}
+
+function SearchPanel({ initialParams, includeMinimum = true }) {
+  const [mode, setMode] = useState(initialParams?.get('mode') || 'Buy');
+  const [location, setLocation] = useState(initialParams?.get('location') || '');
+  const [minimum, setMinimum] = useState(initialParams?.get('minimum') || '');
+  const [maximum, setMaximum] = useState(initialParams?.get('maximum') || '');
+  const [bedrooms, setBedrooms] = useState(initialParams?.get('bedrooms') || '');
+
+  function submitSearch(event) {
+    event.preventDefault();
+    const params = new URLSearchParams({
+      mode,
+      location,
+      minimum,
+      maximum,
+      bedrooms,
+    });
+    navigate(`/property-search?${params.toString()}`);
+  }
+
+  return (
+    <section className="search-wrap" aria-label="Search demonstration properties">
+      <form className="search-panel" onSubmit={submitSearch}>
+        <div className="tabs" aria-label="Listing type">
+          {['Buy', 'Rent'].map((tab) => (
+            <button
+              key={tab}
+              className={mode === tab ? 'active' : ''}
+              type="button"
+              aria-pressed={mode === tab}
+              onClick={() => setMode(tab)}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+        <div className={includeMinimum ? 'fields' : 'fields compact'}>
+          <label>
+            Location
+            <input
+              value={location}
+              onChange={(event) => setLocation(event.target.value)}
+              placeholder="Guildford or area"
+            />
+          </label>
+          {includeMinimum && (
+            <label>
+              Minimum price
+              <select value={minimum} onChange={(event) => setMinimum(event.target.value)}>
+                <option value="">No minimum</option>
+                <option value="500000">£500,000</option>
+                <option value="750000">£750,000</option>
+                <option value="1000000">£1,000,000</option>
+              </select>
+            </label>
+          )}
+          <label>
+            Maximum price
+            <select value={maximum} onChange={(event) => setMaximum(event.target.value)}>
+              <option value="">No maximum</option>
+              <option value="750000">£750,000</option>
+              <option value="1000000">£1,000,000</option>
+              <option value="1500000">£1,500,000</option>
+            </select>
+          </label>
+          <label>
+            Bedrooms
+            <select value={bedrooms} onChange={(event) => setBedrooms(event.target.value)}>
+              <option value="">Any</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="5">5+</option>
+            </select>
+          </label>
+          <button className="btn dark" type="submit">Search Properties</button>
+        </div>
+        <a className="view-all" href="#/property-search">
+          View all properties <span aria-hidden="true">→</span>
+        </a>
+      </form>
+    </section>
+  );
+}
+
+function SectionIntro({ eyebrow, title, action, href, headingId }) {
+  return (
+    <div className="section-intro">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 id={headingId}>{title}</h2>
+      </div>
+      {action && (
+        <a className="text-link" href={`#${href}`}>
+          {action} <span aria-hidden="true">↗</span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+function PropertyCard({ property }) {
+  return (
+    <article className="property-card">
+      <a href={`#/property/${property.id}`}>
+        <div className="image-wrap">
+          <img
+            src={property.img}
+            alt={`Illustrative demonstration image for ${property.name}`}
+            loading="lazy"
+          />
+          <span>Demonstration property</span>
+        </div>
+        <div className="property-info">
+          <div>
+            <h3>{property.name}</h3>
+            <p>{property.area}</p>
+          </div>
+          <strong>{formatPrice(property.price)}</strong>
+        </div>
+        <div className="property-meta">
+          <span>{property.beds} bedrooms</span>
+          <span>{property.baths} bathrooms</span>
+          <span>View property <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    </article>
+  );
+}
+
+function Why() {
+  const principles = [
+    ['01', 'Thoughtful representation'],
+    ['02', 'Clarity and care'],
+    ['03', 'A modern approach'],
+  ];
+  return (
+    <section className="why section-dark" aria-labelledby="approach-heading">
+      <div className="why-copy">
+        <p className="eyebrow">Our approach</p>
+        <h2 id="approach-heading">A quieter, more considered way to move.</h2>
+        <p>
+          Highfield &amp; Croft is a fictional demonstration concept built
+          around a simple idea: property should feel personal, clear and
+          carefully represented.
+        </p>
+      </div>
+      <div className="principles">
+        {principles.map(([number, label]) => (
+          <div className="principle" key={number}>
+            <span>{number}</span>
+            <h3>{label}</h3>
+            <i aria-hidden="true">↗</i>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function EditorialCard({ title, text, img, href }) {
+  return (
+    <a className="editorial-card" href={`#${href}`}>
+      <img src={img} alt="" loading="lazy" />
+      <div className="editorial-overlay" />
+      <div className="editorial-copy">
+        <p className="eyebrow">Highfield &amp; Croft</p>
+        <h2>{title}</h2>
+        <p>{text}</p>
+        <span>Explore {title} <span aria-hidden="true">↗</span></span>
+      </div>
+    </a>
+  );
+}
+
+function Areas() {
+  return (
+    <section className="areas section" aria-labelledby="areas-heading">
+      <div className="area-image">
+        <img src={images.street} alt="" loading="lazy" />
+      </div>
+      <div className="area-copy">
+        <p className="eyebrow">Local perspective</p>
+        <h2 id="areas-heading">Guildford &amp; Surrey</h2>
+        <p>
+          Explore a demonstration editorial view of the places around
+          Guildford and Surrey that shape this concept.
+        </p>
+        <div className="area-list">
+          <a href="#/guildford"><span>01</span>Guildford<b aria-hidden="true">↗</b></a>
+          <a href="#/godalming"><span>02</span>Godalming<b aria-hidden="true">↗</b></a>
+          <a href="#/cranleigh"><span>03</span>Cranleigh<b aria-hidden="true">↗</b></a>
+        </div>
+        <a className="text-link" href="#/surrey-area-guide">
+          Explore the Surrey area guide <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Valuation() {
+  return (
+    <section className="valuation" aria-labelledby="valuation-heading">
+      <div>
+        <p className="eyebrow">Your next move</p>
+        <h2 id="valuation-heading">Considering your next move?</h2>
+        <p>Start with a conversation about your property and your plans.</p>
+      </div>
+      <a className="btn light" href="#/valuation">Request a Valuation</a>
+    </section>
+  );
+}
+
+function JournalSection() {
+  return (
+    <section className="section journal" aria-labelledby="journal-heading">
+      <SectionIntro
+        eyebrow="The Journal"
+        title="Useful perspective, thoughtfully written."
+        action="View Journal"
+        href="/journal"
+        headingId="journal-heading"
+      />
+      <JournalCards items={journal} />
+    </section>
+  );
+}
+
+function JournalCards({ items }) {
+  return (
+    <div className="journal-grid">
+      {items.map((item) => (
+        <article className="journal-card" key={item.category}>
+          <a href={`#${item.href}`}>
+            <img src={item.img} alt="" loading="lazy" />
+            <div>
+              <p>{item.category}</p>
+              <h3>{item.title}</h3>
+              <span>{item.text}</span>
+              <b>Explore <span aria-hidden="true">↗</span></b>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function FinalCTA() {
+  return (
+    <section className="final-cta" aria-labelledby="final-cta-heading">
+      <p className="eyebrow">Highfield &amp; Croft Residential</p>
+      <h2 id="final-cta-heading">Find your place in Surrey.</h2>
+      <div className="actions">
+        <a className="btn light" href="#/buy">Explore Properties</a>
+        <a className="text-link light-text" href="#/valuation">
+          Request a Valuation <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer>
+      <div className="footer-main">
+        <div className="footer-brand">
+          <a href="#/" aria-label="Highfield & Croft Residential home">
+            <h2>HIGHFIELD &amp; CROFT</h2>
+            <p>RESIDENTIAL</p>
+          </a>
+          <span>Guildford &amp; Surrey</span>
+        </div>
+        <div className="footer-links">
+          <div>
+            <b>Explore</b>
+            <a href="#/buy">Buy</a>
+            <a href="#/property-search">Property Search</a>
+            <a href="#/sell">Sell</a>
+            <a href="#/let">Let</a>
+            <a href="#/letting-services">Letting Services</a>
+          </div>
+          <div>
+            <b>Discover</b>
+            <a href="#/areas">Areas</a>
+            <a href="#/guildford">Guildford</a>
+            <a href="#/surrey-area-guide">Surrey Area Guide</a>
+            <a href="#/about">About</a>
+            <a href="#/journal">Journal</a>
+          </div>
+          <div>
+            <b>Information</b>
+            <a href="#/property-guides">Property Guides</a>
+            <a href="#/local-guides">Local Guides</a>
+            <a href="#/market-insights">Market Insights</a>
+            <a href="#/contact">Contact</a>
+            <a href="#/privacy">Privacy</a>
+            <a href="#/cookies">Cookies</a>
+            <a href="#/terms">Terms</a>
+          </div>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>{demonstration}</span>
+        <span>Fictional demonstration website</span>
+      </div>
+    </footer>
+  );
+}
+
+function ContentPage({ path }) {
+  const content = pageCopy[path];
+  if (!content) {
+    return (
+      <>
+        <DemoBar />
+        <section className="page-hero">
+          <p className="eyebrow">404 · Page not found</p>
+          <h1>This page isn’t here.</h1>
+          <p>The address may be incorrect, or the page may have moved.</p>
+          <a className="btn light" href="#/">Return to home</a>
+        </section>
+      </>
+    );
+  }
+
+  const isSearchCategory = [
+    '/journal',
+    '/property-guides',
+    '/local-guides',
+    '/market-insights',
+  ].includes(path);
+  const isAreaPage = [
+    '/areas',
+    '/guildford',
+    '/godalming',
+    '/cranleigh',
+    '/surrey-area-guide',
+  ].includes(path);
+  const isEnquiry = path === '/valuation' || path === '/contact';
+  const isBuying = path === '/buy';
+  const isSellingOrLetting = [
+    '/sell',
+    '/let',
+    '/letting-services',
+  ].includes(path);
+
+  return (
+    <>
+      <DemoBar />
+      <PageHero title={content.title} heading={content.heading} intro={content.intro} />
+      {isSearchCategory ? (
+        <section className="section">
+          <div className="category-links" aria-label="Journal categories">
+            <a href="#/property-guides">Property Guides</a>
+            <a href="#/local-guides">Local Guides</a>
+            <a href="#/market-insights">Market Insights</a>
+          </div>
+          <JournalCards
+            items={
+              path === '/property-guides'
+                ? [journal[0]]
+                : path === '/local-guides'
+                  ? [journal[1]]
+                  : path === '/market-insights'
+                    ? [journal[2]]
+                    : journal
+            }
+          />
+        </section>
+      ) : isAreaPage ? (
+        <Areas />
+      ) : isBuying ? (
+        <section className="section" aria-labelledby="buy-listings-heading">
+          <SectionIntro
+            eyebrow="Fictional demonstration listings"
+            title="Selected homes."
+            headingId="buy-listings-heading"
+          />
+          <div className="property-grid">
+            {properties.map((property) => (
+              <PropertyCard key={property.id} property={property} />
+            ))}
+          </div>
+          <a className="text-link section-action" href="#/property-search">
+            Search demonstration properties <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+      ) : isEnquiry ? (
+        <EnquiryForm title={content.title} intro={content.intro} />
+      ) : isSellingOrLetting ? (
+        <section className="copy-page">
+          <p>{content.intro}</p>
+          <p>
+            All services on this website are illustrative only. This concept
+            does not represent a real estate agency or offer a real property
+            service.
+          </p>
+          <a className="btn dark" href="#/valuation">Request a Valuation</a>
+          {path === '/let' && (
+            <a className="text-link section-action" href="#/letting-services">
+              Explore Letting Services <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </section>
+      ) : (
+        <section className="copy-page">
+          <p>{content.intro}</p>
+          <p>
+            {demonstration}. All properties, people, prices and content on this
+            site are fictional demonstration content and should not be
+            interpreted as real listings, claims or transactions.
+          </p>
+        </section>
+      )}
+    </>
+  );
+}
+
+function PageHero({ title, heading, intro }) {
+  return (
+    <section className="page-hero">
+      <p className="eyebrow">Highfield &amp; Croft Residential</p>
+      <h1>{title}</h1>
+      <p className="page-heading">{heading}</p>
+      <p>{intro}</p>
+    </section>
+  );
+}
+
+function PropertySearch({ params }) {
+  const mode = params.get('mode') || 'Buy';
+  const location = params.get('location') || '';
+  const minimum = Number(params.get('minimum')) || 0;
+  const maximum = Number(params.get('maximum')) || Infinity;
+  const bedrooms = Number(params.get('bedrooms')) || 0;
+  const filtered = properties.filter((property) => {
+    const matchesLocation =
+      !location ||
+      `${property.area} ${property.name}`.toLowerCase().includes(location.toLowerCase());
+    return (
+      mode === 'Buy' &&
+      matchesLocation &&
+      property.price >= minimum &&
+      property.price <= maximum &&
+      property.beds >= bedrooms
+    );
+  });
+
+  return (
+    <>
+      <DemoBar />
+      <PageHero
+        title="Property Search"
+        heading="Find a home that feels right for the next chapter."
+        intro="Search the fictional demonstration listings using the details provided."
+      />
+      <SearchPanel initialParams={params} includeMinimum={false} />
+      <section className="section search-results" aria-live="polite">
+        <SectionIntro
+          eyebrow={`${filtered.length} demonstration ${filtered.length === 1 ? 'property' : 'properties'}`}
+          title={filtered.length ? 'Matching homes.' : 'No matching homes.'}
+        />
+        {filtered.length ? (
+          <div className="property-grid">
+            {filtered.map((property) => (
+              <PropertyCard key={property.id} property={property} />
+            ))}
+          </div>
+        ) : (
+          <p className="empty-results">
+            {mode === 'Rent'
+              ? 'No rental demonstration listings are included.'
+              : 'No demonstration listings match those search details. Try broadening your search.'}
+          </p>
+        )}
+        <a className="text-link section-action" href="#/buy">
+          Browse all demonstration properties <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </>
+  );
+}
+
+function PropertyDetail({ id }) {
+  const property = properties.find((item) => item.id === id);
+  if (!property) {
+    return <ContentPage path="/property-not-found" />;
+  }
+
+  return (
+    <>
+      <DemoBar />
+      <section className="detail-hero">
+        <img
+          src={property.img}
+          alt={`Illustrative demonstration image for ${property.name}`}
+        />
+        <div>
+          <p className="eyebrow">Fictional demonstration property</p>
+          <h1>{property.name}</h1>
+          <p>{property.area}</p>
+          <strong>{formatPrice(property.price)}</strong>
+        </div>
+      </section>
+      <section className="detail-body">
+        <div>
+          <p className="eyebrow">Property overview</p>
+          <h2>A considered home, presented for demonstration.</h2>
+          <p>
+            This fictional demonstration property does not represent a real
+            listing or transaction. No further property details are supplied
+            in this concept.
+          </p>
+          <div className="detail-stats">
+            <b>{property.beds}<span>Bedrooms</span></b>
+            <b>{property.baths}<span>Bathrooms</span></b>
+          </div>
+        </div>
+        <div className="side-card">
+          <p>Explore the demonstration enquiry journey.</p>
+          <a className="btn dark" href="#/contact">Make an enquiry</a>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function EnquiryForm({ title, intro }) {
+  const [submitted, setSubmitted] = useState(false);
+  return (
+    <section className="form-section">
+      <div className="form-intro">
+        <p className="eyebrow">Demonstration enquiry</p>
+        <h2>{title}</h2>
+        <p>{intro}</p>
+        <p className="form-notice">
+          Do not enter personal or sensitive information. This form is for
+          demonstration only and does not send or store your details.
+        </p>
+      </div>
+      {submitted ? (
+        <div className="success" role="status">
+          <h3>Thank you.</h3>
+          <p>
+            The demonstration form was completed locally. No submission was
+            sent or stored.
+          </p>
+          <button className="text-link" type="button" onClick={() => setSubmitted(false)}>
+            Submit another <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      ) : (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            setSubmitted(true);
+          }}
+        >
+          <label>
+            Name
+            <input autoComplete="name" name="name" required />
+          </label>
+          <label>
+            Email
+            <input autoComplete="email" name="email" type="email" required />
+          </label>
+          <label>
+            Phone <span className="optional">(optional)</span>
+            <input autoComplete="tel" name="phone" type="tel" />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="6" required />
+          </label>
+          <button className="btn dark" type="submit">Submit demonstration form</button>
+        </form>
+      )}
+    </section>
+  );
+}
+
+function formatPrice(price) {
+  return `£${price.toLocaleString('en-GB')}`;
+}
+
+createRoot(document.getElementById('root')).render(<App />);
