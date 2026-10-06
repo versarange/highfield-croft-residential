@@ -777,7 +777,10 @@ function Footer() {
       </div>
       <div className="footer-bottom">
         <span>{demonstration}</span>
-        <span>Fictional demonstration website</span>
+        <span>
+          Fictional demonstration website · Website concept by{' '}
+          <a href="https://versarange.com/">VersaRange Digital</a>
+        </span>
       </div>
     </footer>
   );
