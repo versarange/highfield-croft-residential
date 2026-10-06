@@ -237,12 +237,44 @@ textarea {
 }
 
 .demo-bar {
+  position: relative;
+  overflow: hidden;
   padding: 8px 12px;
   background: var(--forest);
   color: var(--ivory);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-align: center;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: announcement-marquee 48s linear infinite;
+  will-change: transform;
+}
+
+.announcement-track span {
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes announcement-marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .hero {
@@ -1399,6 +1431,14 @@ footer {
   }
 
   .hero-media video {
+    display: none;
+  }
+
+  .announcement-track {
+    animation: none;
+  }
+
+  .announcement-track span + span {
     display: none;
   }
 }
