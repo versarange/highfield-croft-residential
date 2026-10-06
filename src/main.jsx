@@ -688,9 +688,9 @@ function Footer() {
             <a href="#/local-guides">Local Guides</a>
             <a href="#/market-insights">Market Insights</a>
             <a href="#/contact">Contact</a>
-            <a href="#/privacy">Privacy</a>
+            <a href="#/privacy">Privacy Policy</a>
             <a href="#/cookies">Cookies</a>
-            <a href="#/terms">Terms</a>
+            <a href="#/terms">Terms &amp; Conditions</a>
           </div>
         </div>
       </div>
