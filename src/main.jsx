@@ -6,19 +6,19 @@ const demonstration =
   'Demonstration Project — Concept created by VersaRange Digital';
 
 const images = {
-  hero: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=82',
+  hero: '/assets/property-imagery/hero-surrey.webp',
   vicarage:
-    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=82',
+    '/assets/property-imagery/vicarage-guildford.webp',
   chapel:
-    'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=82',
+    '/assets/property-imagery/chapel-godalming.webp',
   cottage:
-    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=82',
+    '/assets/property-imagery/cottage-cranleigh.webp',
   interior:
-    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=82',
+    '/assets/property-imagery/surrey-interior.webp',
   garden:
-    'https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=1200&q=82',
+    '/assets/property-imagery/surrey-garden.webp',
   street:
-    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=1200&q=82',
+    '/assets/property-imagery/surrey-street.webp',
 };
 
 const properties = [
@@ -192,8 +192,9 @@ const pageCopy = {
 };
 
 function readLocation() {
+  const hash = window.location.hash;
   const value =
-    window.location.hash.slice(1) ||
+    (hash.startsWith('#/') ? hash.slice(1) : '') ||
     `${window.location.pathname}${window.location.search}`;
   const separator = value.indexOf('?');
   const path = separator === -1 ? value : value.slice(0, separator);
@@ -258,14 +259,38 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const property = location.path.startsWith('/property/')
+      ? properties.find((item) => item.id === location.path.split('/')[2])
+      : null;
     const title =
       location.path === '/'
         ? 'Highfield & Croft Residential | Guildford & Surrey'
-        : `${pageCopy[location.path]?.title ?? 'Page not found'} | Highfield & Croft Residential`;
+        : location.path === '/property-search'
+          ? 'Property Search | Highfield & Croft Residential'
+          : property
+            ? `${property.name} | Highfield & Croft Residential`
+            : `${pageCopy[location.path]?.title ?? 'Page not found'} | Highfield & Croft Residential`;
     document.title = title;
-    const description = document.querySelector('meta[name="description"]');
-    if (description) {
-      description.content = `${title}. ${demonstration}.`;
+    const description = `${title}. ${demonstration}.`;
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (descriptionMeta) {
+      descriptionMeta.content = description;
+    }
+    const socialTitleMeta = document.querySelector('meta[property="og:title"]');
+    if (socialTitleMeta) {
+      socialTitleMeta.content = title;
+    }
+    const socialDescriptionMeta = document.querySelector('meta[property="og:description"]');
+    if (socialDescriptionMeta) {
+      socialDescriptionMeta.content = description;
+    }
+    const twitterTitleMeta = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitleMeta) {
+      twitterTitleMeta.content = title;
+    }
+    const twitterDescriptionMeta = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescriptionMeta) {
+      twitterDescriptionMeta.content = description;
     }
   }, [location.path]);
 

@@ -1196,6 +1196,11 @@ footer {
     min-height: 0;
   }
 
+  .hero-media video,
+  .hero-fallback {
+    object-position: 60% center;
+  }
+
   .hero-content {
     padding: 10vw 7vw 18vw;
   }
@@ -1260,8 +1265,12 @@ footer {
   }
 
   .property-meta {
-    gap: 12px;
-    font-size: 8px;
+    gap: 10px;
+    font-size: 9px;
+  }
+
+  .property-meta > span {
+    white-space: nowrap;
   }
 
   .why,
