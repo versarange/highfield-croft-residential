@@ -208,6 +208,43 @@ function navigate(destination) {
   window.location.hash = destination;
 }
 
+const socialPlatforms = ['x', 'instagram', 'facebook', 'linkedin'];
+const socialLabels = {
+  x: 'X',
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  linkedin: 'LinkedIn',
+};
+
+function SocialIcon({ platform, className }) {
+  const label = socialLabels[platform];
+  return (
+    <span
+      className={`social-icon social-icon-${platform} ${className}`}
+      role="img"
+      tabIndex={0}
+      aria-label={`${label} — demonstration only`}
+      title={`${label} — demonstration only`}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        {platform === 'x' ? (
+          <path d="M5 4h3.5l4.05 5.3L17.2 4H19l-5.65 6.3L19.5 20H16l-4.35-5.75L6.8 20H5l5.85-6.75L5 4Z" />
+        ) : platform === 'instagram' ? (
+          <>
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" className="social-dot" />
+          </>
+        ) : platform === 'facebook' ? (
+          <path d="M13.5 21v-8h2.75l.4-3h-3.15V8.08c0-.87.24-1.46 1.5-1.46h1.8V3.94c-.31-.04-1.38-.14-2.63-.14-2.6 0-4.38 1.59-4.38 4.5V10H7v3h2.79v8h3.71Z" />
+        ) : (
+          <path d="M5.2 8.6H2.1V21h3.1V8.6ZM3.65 3A1.8 1.8 0 1 0 3.65 6.6 1.8 1.8 0 0 0 3.65 3ZM21.9 13.9c0-3.74-1.99-5.48-4.64-5.48-2.14 0-3.1 1.18-3.63 2.01V8.6h-3.1V21h3.1v-6.14c0-1.62.3-3.19 2.32-3.19 1.99 0 2.02 1.86 2.02 3.3V21h3.1l-.01-7.1Z" />
+        )}
+      </svg>
+    </span>
+  );
+}
+
 function App() {
   const [location, setLocation] = useState(readLocation);
 
@@ -238,6 +275,11 @@ function App() {
         Skip to content
       </a>
       <Header />
+      <aside className="social-rail" aria-label="Social media, demonstration only">
+        {socialPlatforms.map((platform) => (
+          <SocialIcon key={platform} platform={platform} className="social-rail-icon" />
+        ))}
+      </aside>
       <main id="main-content">
         {location.path === '/' ? (
           <Home />
@@ -260,34 +302,43 @@ function Header() {
 
   return (
     <header className="site-header">
-      <a className="brand" href="#/" onClick={closeMenu} aria-label="Highfield & Croft Residential home">
-        <span>HIGHFIELD &amp; CROFT</span>
-        <small>RESIDENTIAL</small>
-      </a>
-      <button
-        className="menu-btn"
-        type="button"
-        aria-expanded={menuOpen}
-        aria-controls="primary-navigation"
-        onClick={() => setMenuOpen((open) => !open)}
-      >
-        {menuOpen ? 'Close' : 'Menu'}
-      </button>
-      <nav
-        id="primary-navigation"
-        className={menuOpen ? 'nav open' : 'nav'}
-        aria-label="Main navigation"
-      >
-        <a href="#/buy" onClick={closeMenu}>Buy</a>
-        <a href="#/sell" onClick={closeMenu}>Sell</a>
-        <a href="#/let" onClick={closeMenu}>Let</a>
-        <a href="#/areas" onClick={closeMenu}>Areas</a>
-        <a href="#/journal" onClick={closeMenu}>Journal</a>
-        <a href="#/about" onClick={closeMenu}>About</a>
-        <a className="nav-cta" href="#/valuation" onClick={closeMenu}>
-          Request a Valuation
+      <div className="utility-bar" aria-label="Social media, demonstration only">
+        <div className="utility-social">
+          {socialPlatforms.map((platform) => (
+            <SocialIcon key={platform} platform={platform} className="utility-social-icon" />
+          ))}
+        </div>
+      </div>
+      <div className="site-header-main">
+        <a className="brand" href="#/" onClick={closeMenu} aria-label="Highfield & Croft Residential home">
+          <span>HIGHFIELD &amp; CROFT</span>
+          <small>RESIDENTIAL</small>
         </a>
-      </nav>
+        <button
+          className="menu-btn"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? 'Close' : 'Menu'}
+        </button>
+        <nav
+          id="primary-navigation"
+          className={menuOpen ? 'nav open' : 'nav'}
+          aria-label="Main navigation"
+        >
+          <a href="#/buy" onClick={closeMenu}>Buy</a>
+          <a href="#/sell" onClick={closeMenu}>Sell</a>
+          <a href="#/let" onClick={closeMenu}>Let</a>
+          <a href="#/areas" onClick={closeMenu}>Areas</a>
+          <a href="#/journal" onClick={closeMenu}>Journal</a>
+          <a href="#/about" onClick={closeMenu}>About</a>
+          <a className="nav-cta" href="#/valuation" onClick={closeMenu}>
+            Request a Valuation
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }
@@ -664,6 +715,11 @@ function Footer() {
             <p>RESIDENTIAL</p>
           </a>
           <span>Guildford &amp; Surrey</span>
+          <div className="footer-social" aria-label="Social media, demonstration only">
+            {socialPlatforms.map((platform) => (
+              <SocialIcon key={platform} platform={platform} className="footer-social-icon" />
+            ))}
+          </div>
         </div>
         <div className="footer-links">
           <div>
