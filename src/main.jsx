@@ -369,17 +369,7 @@ function Header() {
 }
 
 function DemoBar() {
-  const announcement =
-    'A demonstration of thoughtful digital design for modern UK estate agencies • Created by VersaRange Digital •';
-  return (
-    <div className="demo-bar" role="note">
-      <div className="announcement-track" aria-hidden="true">
-        <span>{announcement}</span>
-        <span>{announcement}</span>
-      </div>
-      <span className="sr-only">{announcement}</span>
-    </div>
-  );
+  return <div className="demo-bar">{demonstration}</div>;
 }
 
 function Home() {
@@ -787,12 +777,7 @@ function Footer() {
       </div>
       <div className="footer-bottom">
         <span>{demonstration}</span>
-        <span>
-          Fictional demonstration website · Website concept by{' '}
-          <a href="https://versarange.com/">VersaRange Digital</a> ·{' '}
-          <a href="https://versarange.com/">www.versarange.com</a>{' '}
-          <span aria-hidden="true">→</span>
-        </span>
+        <span>Fictional demonstration website</span>
       </div>
     </footer>
   );

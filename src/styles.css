@@ -214,6 +214,7 @@ textarea {
 }
 
 .nav a {
+  padding: 8px 0;
   transition: opacity 0.2s;
 }
 
@@ -237,44 +238,12 @@ textarea {
 }
 
 .demo-bar {
-  position: relative;
-  overflow: hidden;
   padding: 8px 12px;
   background: var(--forest);
   color: var(--ivory);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-align: center;
-}
-
-.announcement-track {
-  display: flex;
-  width: max-content;
-  white-space: nowrap;
-  animation: announcement-marquee 48s linear infinite;
-  will-change: transform;
-}
-
-.announcement-track span {
-  display: block;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-@keyframes announcement-marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 .hero {
@@ -369,13 +338,13 @@ textarea {
 
 .btn {
   display: inline-flex;
-  min-height: 48px;
+  min-height: 50px;
   align-items: center;
   justify-content: center;
   padding: 14px 24px;
   border: 1px solid transparent;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-align: center;
   text-transform: uppercase;
@@ -607,7 +576,7 @@ textarea {
   padding-top: 10px;
   border-top: 1px solid var(--stone);
   color: #6a6a65;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -882,7 +851,7 @@ footer {
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .footer-links b {
@@ -1192,6 +1161,8 @@ footer {
 
   .menu-btn {
     display: block;
+    min-width: 48px;
+    min-height: 44px;
     padding: 12px 0 12px 12px;
   }
 
@@ -1431,14 +1402,6 @@ footer {
   }
 
   .hero-media video {
-    display: none;
-  }
-
-  .announcement-track {
-    animation: none;
-  }
-
-  .announcement-track span + span {
     display: none;
   }
 }
