@@ -57,6 +57,7 @@ const journal = [
     title: 'Preparing a home for its next chapter',
     text: 'A calm, practical guide to presenting a property for sale or letting.',
     img: images.interior,
+    alt: 'Illustrative interior of a fictional Surrey home',
     href: '/property-guides',
   },
   {
@@ -64,6 +65,7 @@ const journal = [
     title: 'A considered weekend in Guildford',
     text: 'A fictional editorial guide to places around Guildford.',
     img: images.street,
+    alt: 'Illustrative fictional street scene in Surrey',
     href: '/local-guides',
   },
   {
@@ -71,6 +73,7 @@ const journal = [
     title: 'Understanding your next move',
     text: 'A demonstration of how property editorial content can be structured.',
     img: images.garden,
+    alt: 'Illustrative garden for a fictional Surrey property',
     href: '/market-insights',
   },
 ];
@@ -78,113 +81,171 @@ const journal = [
 const pageCopy = {
   '/buy': {
     title: 'Buy',
+    metaTitle: 'Properties to Buy in Guildford & Surrey | Highfield & Croft',
+    metaDescription:
+      'Browse fictional demonstration properties to buy in Guildford, Godalming and Cranleigh. Demonstration Project — Concept created by VersaRange Digital.',
     heading: 'Find a home that feels right for the next chapter.',
-    intro: 'Explore the fictional demonstration properties in this concept.',
+    intro:
+      'This page presents three fictional properties in Guildford, Godalming and Cranleigh, with example prices, bedrooms and bathrooms.',
   },
   '/sell': {
     title: 'Sell',
+    metaTitle: 'Selling Property in Guildford & Surrey | Highfield & Croft',
+    metaDescription:
+      'Explore a fictional demonstration of presenting and selling property in Guildford and Surrey, without real agency services or claims.',
     heading: 'A thoughtful approach to presenting your property.',
     intro:
-      'This demonstration concept shows a considered selling journey without making real agency or service claims.',
+      'This page demonstrates how a property-selling journey could be presented in Guildford and Surrey. It is not a real agency service.',
   },
   '/let': {
     title: 'Let',
+    metaTitle: 'Homes to Let in Guildford & Surrey | Highfield & Croft',
+    metaDescription:
+      'Explore a fictional letting journey for Guildford and Surrey. This demonstration includes no real rental listings or agency services.',
     heading: 'A considered letting journey.',
     intro:
-      'Explore the fictional letting concept. No rental listings or real agency services are represented.',
+      'This page demonstrates a fictional letting journey for Guildford and Surrey. It contains no real rental listings or agency services.',
   },
   '/letting-services': {
     title: 'Letting Services',
+    metaTitle: 'Letting Services Demonstration | Highfield & Croft',
+    metaDescription:
+      'See how letting information could be presented in a fictional Guildford and Surrey property concept. No real tenancy or service is offered.',
     heading: 'Letting, clearly considered.',
     intro:
-      'A demonstration overview of how letting information could be presented. No real service or tenancy is offered.',
+      'This page shows how letting information could be structured for Guildford and Surrey. No real tenancy or letting service is offered.',
   },
   '/areas': {
     title: 'Guildford & Surrey',
+    metaTitle: 'Guildford & Surrey Area Guides | Highfield & Croft',
+    metaDescription:
+      'Explore fictional local guides for Guildford, Godalming, Cranleigh and Surrey. Demonstration Project — Concept created by VersaRange Digital.',
     heading: 'A local perspective, thoughtfully presented.',
     intro:
-      'Explore fictional editorial pages for Guildford and the supplied demonstration property locations.',
+      'This page links to fictional area guides for Guildford, Godalming, Cranleigh and Surrey, connected to the demonstration properties.',
   },
   '/guildford': {
     title: 'Guildford',
+    metaTitle: 'Guildford Area Guide | Highfield & Croft Residential',
+    metaDescription:
+      'A fictional Guildford area guide created for the Highfield & Croft Residential demonstration website by VersaRange Digital.',
     heading: 'A demonstration guide to Guildford.',
     intro:
-      'A fictional editorial page created to show how a local area guide could be presented.',
+      'This fictional page demonstrates how a Guildford local area guide could be presented.',
   },
   '/surrey-area-guide': {
     title: 'Surrey Area Guide',
+    metaTitle: 'Surrey Area Guide | Highfield & Croft Residential',
+    metaDescription:
+      'A fictional introduction to Surrey and its local property locations within the Highfield & Croft Residential demonstration concept.',
     heading: 'A considered introduction to Surrey.',
     intro:
-      'A fictional area-guide page for the Highfield & Croft Residential concept.',
+      'This fictional page introduces the Surrey locations represented in the Highfield & Croft Residential concept.',
   },
   '/godalming': {
     title: 'Godalming',
+    metaTitle: 'Godalming Area Guide | Highfield & Croft Residential',
+    metaDescription:
+      'A fictional Godalming area guide connected to a demonstration property location on the Highfield & Croft Residential website.',
     heading: 'A demonstration guide to Godalming.',
     intro:
-      'A fictional editorial page connected to a demonstration property location.',
+      'This fictional page demonstrates how a Godalming local area guide could be presented.',
   },
   '/cranleigh': {
     title: 'Cranleigh',
+    metaTitle: 'Cranleigh Area Guide | Highfield & Croft Residential',
+    metaDescription:
+      'A fictional Cranleigh area guide connected to a demonstration property location on the Highfield & Croft Residential website.',
     heading: 'A demonstration guide to Cranleigh.',
     intro:
-      'A fictional editorial page connected to a demonstration property location.',
+      'This fictional page demonstrates how a Cranleigh local area guide could be presented.',
   },
   '/about': {
     title: 'About Highfield & Croft',
+    metaTitle: 'About Highfield & Croft Residential | Guildford & Surrey',
+    metaDescription:
+      'Learn about Highfield & Croft Residential, a fictional estate-agent concept for Guildford and Surrey. Demonstration Project — Concept created by VersaRange Digital.',
     heading: 'Property, thoughtfully represented.',
     intro:
       'Highfield & Croft Residential is a fictional estate-agent concept created to demonstrate a digital experience.',
   },
   '/journal': {
     title: 'The Journal',
+    metaTitle: 'Property Journal for Guildford & Surrey | Highfield & Croft',
+    metaDescription:
+      'Read fictional property guides, local guides and market-insight demonstrations for Guildford, Surrey and the next move.',
     heading: 'Useful perspective, thoughtfully written.',
     intro:
       'Demonstration editorial content across property guides, local guides and market insights.',
   },
   '/property-guides': {
     title: 'Property Guides',
+    metaTitle: 'Property Guides for Your Next Move | Highfield & Croft',
+    metaDescription:
+      'Explore fictional property guides about presenting a home and planning a move, created for the Highfield & Croft demonstration website.',
     heading: 'A little clarity for your next move.',
     intro:
       'Fictional demonstration articles about presenting a home and planning a move.',
   },
   '/local-guides': {
     title: 'Local Guides',
+    metaTitle: 'Local Guides for Guildford & Surrey | Highfield & Croft',
+    metaDescription:
+      'Explore fictional local-guide content for Guildford, Godalming, Cranleigh and Surrey within the Highfield & Croft Residential concept.',
     heading: 'A sense of place, thoughtfully explored.',
     intro:
       'Fictional editorial examples connected to the locations named in this demonstration.',
   },
   '/market-insights': {
     title: 'Market Insights',
+    metaTitle: 'Property Market Insights Demonstration | Highfield & Croft',
+    metaDescription:
+      'Explore a fictional market-insights content example for a Guildford and Surrey property website. No real market data or forecasts are provided.',
     heading: 'A clear view of the questions that matter.',
     intro:
       'A demonstration editorial category. No real market data, forecasts or performance claims are presented.',
   },
   '/contact': {
     title: 'Contact',
+    metaTitle: 'Contact Highfield & Croft Residential | Demonstration',
+    metaDescription:
+      'Use the fictional contact form to explore an enquiry journey. It is processed locally in your browser and does not send a real enquiry.',
     heading: 'Let’s start a conversation.',
     intro:
       'This demonstration enquiry is processed locally in your browser. No agency receives a submission.',
   },
   '/valuation': {
     title: 'Request a Valuation',
+    metaTitle: 'Request a Valuation | Highfield & Croft Demonstration',
+    metaDescription:
+      'Explore a fictional valuation enquiry form for a Guildford and Surrey property concept. It does not provide a real valuation or send an enquiry.',
     heading: 'Considering your next move?',
     intro:
       'Use this demonstration form to explore a valuation enquiry journey. It does not provide a real valuation.',
   },
   '/privacy': {
     title: 'Privacy',
+    metaTitle: 'Privacy | Highfield & Croft Residential Demonstration',
+    metaDescription:
+      'Read the demonstration privacy information for a fictional property website that does not send form submissions or operate a customer database.',
     heading: 'A demonstration privacy page.',
     intro:
       'This fictional concept does not send form submissions to an agency or operate a customer database.',
   },
   '/cookies': {
     title: 'Cookies',
+    metaTitle: 'Cookies | Highfield & Croft Residential Demonstration',
+    metaDescription:
+      'Read the cookie information for this fictional demonstration website, which does not use analytics or advertising cookies.',
     heading: 'A demonstration cookies page.',
     intro:
       'This demonstration site does not use analytics or advertising cookies.',
   },
   '/terms': {
     title: 'Terms',
+    metaTitle: 'Terms | Highfield & Croft Residential Demonstration',
+    metaDescription:
+      'Read the terms for this fictional website concept. It is a Demonstration Project — Concept created by VersaRange Digital and offers no real agency services.',
     heading: 'Demonstration terms.',
     intro:
       'This fictional website is a concept created by VersaRange Digital. It does not offer real properties or agency services.',
@@ -223,7 +284,6 @@ function SocialIcon({ platform, className }) {
     <span
       className={`social-icon social-icon-${platform} ${className}`}
       role="img"
-      tabIndex={0}
       aria-label={`${label} — demonstration only`}
       title={`${label} — demonstration only`}
     >
@@ -262,16 +322,38 @@ function App() {
     const property = location.path.startsWith('/property/')
       ? properties.find((item) => item.id === location.path.split('/')[2])
       : null;
-    const title =
+    const homeTitle = 'Highfield & Croft Residential | Guildford & Surrey';
+    const homeDescription =
+      'Highfield & Croft Residential: a fictional property concept for Guildford and Surrey. Demonstration Project — Concept created by VersaRange Digital.';
+    const propertyTitle = property
+      ? `${property.name}, ${property.area} | Highfield & Croft Residential`
+      : '';
+    const propertyDescription = property
+      ? `${property.name} in ${property.area}: a fictional ${property.beds}-bedroom, ${property.baths}-bathroom demonstration property priced at ${formatPrice(property.price)}. Demonstration Project — Concept created by VersaRange Digital.`
+      : '';
+    const metadata =
       location.path === '/'
-        ? 'Highfield & Croft Residential | Guildford & Surrey'
+        ? { title: homeTitle, description: homeDescription }
         : location.path === '/property-search'
-          ? 'Property Search | Highfield & Croft Residential'
+          ? {
+              title: 'Property Search in Guildford & Surrey | Highfield & Croft',
+              description:
+                'Search fictional demonstration properties in Guildford, Godalming and Cranleigh by location, price and bedrooms.',
+            }
           : property
-            ? `${property.name} | Highfield & Croft Residential`
-            : `${pageCopy[location.path]?.title ?? 'Page not found'} | Highfield & Croft Residential`;
+            ? { title: propertyTitle, description: propertyDescription }
+            : pageCopy[location.path]
+              ? {
+                  title: pageCopy[location.path].metaTitle,
+                  description: pageCopy[location.path].metaDescription,
+                }
+              : {
+                  title: 'Page Not Found | Highfield & Croft Residential',
+                  description:
+                    'The requested page could not be found on this fictional Highfield & Croft Residential demonstration website.',
+                };
+    const { title, description } = metadata;
     document.title = title;
-    const description = `${title}. ${demonstration}.`;
     const descriptionMeta = document.querySelector('meta[name="description"]');
     if (descriptionMeta) {
       descriptionMeta.content = description;
@@ -398,18 +480,21 @@ function Home() {
           title="Buy"
           text="Find a home that feels right for the next chapter."
           img={images.interior}
+          alt="Illustrative interior of a fictional Surrey home"
           href="/buy"
         />
         <EditorialCard
           title="Sell"
           text="A thoughtful approach to presenting your property."
           img={images.garden}
+          alt="Illustrative garden for a fictional Surrey property"
           href="/sell"
         />
         <EditorialCard
           title="Let"
           text="Considered letting support, from first conversation onwards."
           img={images.street}
+          alt="Illustrative fictional street scene in Surrey"
           href="/let"
         />
       </section>
@@ -451,8 +536,8 @@ function Hero() {
           <em>thoughtfully</em> represented.
         </h1>
         <p>
-          Homes across Guildford and Surrey, presented with clarity, care and a
-          modern approach.
+          This fictional demonstration presents example homes in Guildford,
+          Godalming and Cranleigh.
         </p>
         <div className="actions">
           <a className="btn light" href="#/buy">Explore Properties</a>
@@ -589,7 +674,7 @@ function PropertyCard({ property }) {
         <div className="property-meta">
           <span>{property.beds} bedrooms</span>
           <span>{property.baths} bathrooms</span>
-          <span>View property <span aria-hidden="true">↗</span></span>
+          <span>View {property.name} <span aria-hidden="true">↗</span></span>
         </div>
       </a>
     </article>
@@ -626,10 +711,10 @@ function Why() {
   );
 }
 
-function EditorialCard({ title, text, img, href }) {
+function EditorialCard({ title, text, img, alt, href }) {
   return (
     <a className="editorial-card" href={`#${href}`}>
-      <img src={img} alt="" loading="lazy" />
+      <img src={img} alt={alt} loading="lazy" />
       <div className="editorial-overlay" />
       <div className="editorial-copy">
         <p className="eyebrow">Highfield &amp; Croft</p>
@@ -645,7 +730,7 @@ function Areas() {
   return (
     <section className="areas section" aria-labelledby="areas-heading">
       <div className="area-image">
-        <img src={images.street} alt="" loading="lazy" />
+        <img src={images.street} alt="Illustrative fictional street scene in Surrey" loading="lazy" />
       </div>
       <div className="area-copy">
         <p className="eyebrow">Local perspective</p>
@@ -673,7 +758,7 @@ function Valuation() {
       <div>
         <p className="eyebrow">Your next move</p>
         <h2 id="valuation-heading">Considering your next move?</h2>
-        <p>Start with a conversation about your property and your plans.</p>
+        <p>Explore a fictional enquiry journey about your property and plans.</p>
       </div>
       <a className="btn light" href="#/valuation">Request a Valuation</a>
     </section>
@@ -701,12 +786,12 @@ function JournalCards({ items }) {
       {items.map((item) => (
         <article className="journal-card" key={item.category}>
           <a href={`#${item.href}`}>
-            <img src={item.img} alt="" loading="lazy" />
+            <img src={item.img} alt={item.alt} loading="lazy" />
             <div>
               <p>{item.category}</p>
               <h3>{item.title}</h3>
               <span>{item.text}</span>
-              <b>Explore <span aria-hidden="true">↗</span></b>
+              <b>Explore {item.category} <span aria-hidden="true">↗</span></b>
             </div>
           </a>
         </article>
@@ -938,8 +1023,8 @@ function PropertySearch({ params }) {
       <DemoBar />
       <PageHero
         title="Property Search"
-        heading="Find a home that feels right for the next chapter."
-        intro="Search the fictional demonstration listings using the details provided."
+        heading="Search fictional properties by location, price and bedrooms."
+        intro="This demonstration search covers the example properties in Guildford, Godalming and Cranleigh."
       />
       <SearchPanel initialParams={params} includeMinimum={false} />
       <section className="section search-results" aria-live="polite">
@@ -992,7 +1077,7 @@ function PropertyDetail({ id }) {
       <section className="detail-body">
         <div>
           <p className="eyebrow">Property overview</p>
-          <h2>A considered home, presented for demonstration.</h2>
+          <h2>What is included in this property demonstration?</h2>
           <p>
             This fictional demonstration property does not represent a real
             listing or transaction. No further property details are supplied
