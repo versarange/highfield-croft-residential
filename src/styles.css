@@ -840,6 +840,19 @@ footer {
   overflow: visible;
 }
 
+.footer-credit {
+  display: inline-block;
+  margin-top: 12px;
+  color: #aab1ab;
+  font-size: 11px;
+  transition: color 0.2s;
+}
+
+.footer-credit:hover,
+.footer-credit:focus-visible {
+  color: var(--brass);
+}
+
 .footer-links {
   display: grid;
   grid-template-columns: repeat(3, minmax(125px, 1fr));

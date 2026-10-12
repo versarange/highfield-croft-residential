@@ -745,6 +745,14 @@ function Footer() {
               <SocialIcon key={platform} platform={platform} className="footer-social-icon" />
             ))}
           </div>
+          <a
+            className="footer-credit"
+            href="https://versarange.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Website by VersaRange Digital
+          </a>
         </div>
         <div className="footer-links">
           <div>
