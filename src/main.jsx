@@ -4,6 +4,7 @@ import './styles.css';
 
 const demonstration =
   'Demonstration Project — Concept created by VersaRange Digital';
+const siteUrl = 'https://highfield-croft-residential-ueh1uxt0k.vercel.app';
 
 const images = {
   hero: '/assets/property-imagery/hero-surrey.webp',
@@ -254,8 +255,9 @@ const pageCopy = {
 
 function readLocation() {
   const hash = window.location.hash;
+  const legacyRoute = hash.startsWith('#/') ? hash.slice(1) : '';
   const value =
-    (hash.startsWith('#/') ? hash.slice(1) : '') ||
+    legacyRoute ||
     `${window.location.pathname}${window.location.search}`;
   const separator = value.indexOf('?');
   const path = separator === -1 ? value : value.slice(0, separator);
@@ -267,7 +269,8 @@ function readLocation() {
 }
 
 function navigate(destination) {
-  window.location.hash = destination;
+  window.history.pushState({}, '', destination);
+  window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
 const socialPlatforms = ['x', 'instagram', 'facebook', 'linkedin'];
@@ -310,12 +313,57 @@ function App() {
   const [location, setLocation] = useState(readLocation);
 
   useEffect(() => {
+    if (window.location.hash.startsWith('#/')) {
+      const legacyLocation = readLocation();
+      const query = legacyLocation.params.toString();
+      const destination = `${legacyLocation.path}${query ? `?${query}` : ''}`;
+      window.history.replaceState({}, '', destination);
+    }
+
     const updateLocation = () => {
       setLocation(readLocation());
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
-    window.addEventListener('hashchange', updateLocation);
-    return () => window.removeEventListener('hashchange', updateLocation);
+
+    const handleDocumentClick = (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const anchor = event.target.closest?.('a');
+      const href = anchor?.getAttribute('href');
+      if (
+        !anchor ||
+        !href ||
+        href.startsWith('#') ||
+        anchor.target === '_blank' ||
+        anchor.hasAttribute('download')
+      ) {
+        return;
+      }
+
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) {
+        return;
+      }
+
+      event.preventDefault();
+      navigate(`${url.pathname}${url.search}`);
+    };
+
+    window.addEventListener('popstate', updateLocation);
+    document.addEventListener('click', handleDocumentClick);
+    return () => {
+      window.removeEventListener('popstate', updateLocation);
+      document.removeEventListener('click', handleDocumentClick);
+    };
   }, []);
 
   useEffect(() => {
@@ -353,6 +401,7 @@ function App() {
                     'The requested page could not be found on this fictional Highfield & Croft Residential demonstration website.',
                 };
     const { title, description } = metadata;
+    const canonicalUrl = new URL(location.path, siteUrl).toString();
     document.title = title;
     const descriptionMeta = document.querySelector('meta[name="description"]');
     if (descriptionMeta) {
@@ -365,6 +414,14 @@ function App() {
     const socialDescriptionMeta = document.querySelector('meta[property="og:description"]');
     if (socialDescriptionMeta) {
       socialDescriptionMeta.content = description;
+    }
+    const socialUrlMeta = document.querySelector('meta[property="og:url"]');
+    if (socialUrlMeta) {
+      socialUrlMeta.content = canonicalUrl;
+    }
+    const canonicalMeta = document.querySelector('link[rel="canonical"]');
+    if (canonicalMeta) {
+      canonicalMeta.href = canonicalUrl;
     }
     const twitterTitleMeta = document.querySelector('meta[name="twitter:title"]');
     if (twitterTitleMeta) {
@@ -417,7 +474,7 @@ function Header() {
         </div>
       </div>
       <div className="site-header-main">
-        <a className="brand" href="#/" onClick={closeMenu} aria-label="Highfield & Croft Residential home">
+        <a className="brand" href="/" onClick={closeMenu} aria-label="Highfield & Croft Residential home">
           <span>HIGHFIELD &amp; CROFT</span>
           <small>RESIDENTIAL</small>
         </a>
@@ -435,13 +492,13 @@ function Header() {
           className={menuOpen ? 'nav open' : 'nav'}
           aria-label="Main navigation"
         >
-          <a href="#/buy" onClick={closeMenu}>Buy</a>
-          <a href="#/sell" onClick={closeMenu}>Sell</a>
-          <a href="#/let" onClick={closeMenu}>Let</a>
-          <a href="#/areas" onClick={closeMenu}>Areas</a>
-          <a href="#/journal" onClick={closeMenu}>Journal</a>
-          <a href="#/about" onClick={closeMenu}>About</a>
-          <a className="nav-cta" href="#/valuation" onClick={closeMenu}>
+          <a href="/buy" onClick={closeMenu}>Buy</a>
+          <a href="/sell" onClick={closeMenu}>Sell</a>
+          <a href="/let" onClick={closeMenu}>Let</a>
+          <a href="/areas" onClick={closeMenu}>Areas</a>
+          <a href="/journal" onClick={closeMenu}>Journal</a>
+          <a href="/about" onClick={closeMenu}>About</a>
+          <a className="nav-cta" href="/valuation" onClick={closeMenu}>
             Request a Valuation
           </a>
         </nav>
@@ -540,8 +597,8 @@ function Hero() {
           Godalming and Cranleigh.
         </p>
         <div className="actions">
-          <a className="btn light" href="#/buy">Explore Properties</a>
-          <a className="text-link light-text" href="#/valuation">
+          <a className="btn light" href="/buy">Explore Properties</a>
+          <a className="text-link light-text" href="/valuation">
             Request a Valuation <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -628,7 +685,7 @@ function SearchPanel({ initialParams, includeMinimum = true }) {
           </label>
           <button className="btn dark" type="submit">Search Properties</button>
         </div>
-        <a className="view-all" href="#/property-search">
+        <a className="view-all" href="/property-search">
           View all properties <span aria-hidden="true">→</span>
         </a>
       </form>
@@ -644,7 +701,7 @@ function SectionIntro({ eyebrow, title, action, href, headingId }) {
         <h2 id={headingId}>{title}</h2>
       </div>
       {action && (
-        <a className="text-link" href={`#${href}`}>
+        <a className="text-link" href={href}>
           {action} <span aria-hidden="true">↗</span>
         </a>
       )}
@@ -655,7 +712,7 @@ function SectionIntro({ eyebrow, title, action, href, headingId }) {
 function PropertyCard({ property }) {
   return (
     <article className="property-card">
-      <a href={`#/property/${property.id}`}>
+      <a href={`/property/${property.id}`}>
         <div className="image-wrap">
           <img
             src={property.img}
@@ -713,7 +770,7 @@ function Why() {
 
 function EditorialCard({ title, text, img, alt, href }) {
   return (
-    <a className="editorial-card" href={`#${href}`}>
+    <a className="editorial-card" href={href}>
       <img src={img} alt={alt} loading="lazy" />
       <div className="editorial-overlay" />
       <div className="editorial-copy">
@@ -740,11 +797,11 @@ function Areas() {
           Guildford and Surrey that shape this concept.
         </p>
         <div className="area-list">
-          <a href="#/guildford"><span>01</span>Guildford<b aria-hidden="true">↗</b></a>
-          <a href="#/godalming"><span>02</span>Godalming<b aria-hidden="true">↗</b></a>
-          <a href="#/cranleigh"><span>03</span>Cranleigh<b aria-hidden="true">↗</b></a>
+          <a href="/guildford"><span>01</span>Guildford<b aria-hidden="true">↗</b></a>
+          <a href="/godalming"><span>02</span>Godalming<b aria-hidden="true">↗</b></a>
+          <a href="/cranleigh"><span>03</span>Cranleigh<b aria-hidden="true">↗</b></a>
         </div>
-        <a className="text-link" href="#/surrey-area-guide">
+        <a className="text-link" href="/surrey-area-guide">
           Explore the Surrey area guide <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -760,7 +817,7 @@ function Valuation() {
         <h2 id="valuation-heading">Considering your next move?</h2>
         <p>Explore a fictional enquiry journey about your property and plans.</p>
       </div>
-      <a className="btn light" href="#/valuation">Request a Valuation</a>
+      <a className="btn light" href="/valuation">Request a Valuation</a>
     </section>
   );
 }
@@ -785,7 +842,7 @@ function JournalCards({ items }) {
     <div className="journal-grid">
       {items.map((item) => (
         <article className="journal-card" key={item.category}>
-          <a href={`#${item.href}`}>
+          <a href={item.href}>
             <img src={item.img} alt={item.alt} loading="lazy" />
             <div>
               <p>{item.category}</p>
@@ -806,8 +863,8 @@ function FinalCTA() {
       <p className="eyebrow">Highfield &amp; Croft Residential</p>
       <h2 id="final-cta-heading">Find your place in Surrey.</h2>
       <div className="actions">
-        <a className="btn light" href="#/buy">Explore Properties</a>
-        <a className="text-link light-text" href="#/valuation">
+        <a className="btn light" href="/buy">Explore Properties</a>
+        <a className="text-link light-text" href="/valuation">
           Request a Valuation <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -820,7 +877,7 @@ function Footer() {
     <footer>
       <div className="footer-main">
         <div className="footer-brand">
-          <a href="#/" aria-label="Highfield & Croft Residential home">
+          <a href="/" aria-label="Highfield & Croft Residential home">
             <h2>HIGHFIELD &amp; CROFT</h2>
             <p>RESIDENTIAL</p>
           </a>
@@ -842,29 +899,29 @@ function Footer() {
         <div className="footer-links">
           <div>
             <b>Explore</b>
-            <a href="#/buy">Buy</a>
-            <a href="#/property-search">Property Search</a>
-            <a href="#/sell">Sell</a>
-            <a href="#/let">Let</a>
-            <a href="#/letting-services">Letting Services</a>
+            <a href="/buy">Buy</a>
+            <a href="/property-search">Property Search</a>
+            <a href="/sell">Sell</a>
+            <a href="/let">Let</a>
+            <a href="/letting-services">Letting Services</a>
           </div>
           <div>
             <b>Discover</b>
-            <a href="#/areas">Areas</a>
-            <a href="#/guildford">Guildford</a>
-            <a href="#/surrey-area-guide">Surrey Area Guide</a>
-            <a href="#/about">About</a>
-            <a href="#/journal">Journal</a>
+            <a href="/areas">Areas</a>
+            <a href="/guildford">Guildford</a>
+            <a href="/surrey-area-guide">Surrey Area Guide</a>
+            <a href="/about">About</a>
+            <a href="/journal">Journal</a>
           </div>
           <div>
             <b>Information</b>
-            <a href="#/property-guides">Property Guides</a>
-            <a href="#/local-guides">Local Guides</a>
-            <a href="#/market-insights">Market Insights</a>
-            <a href="#/contact">Contact</a>
-            <a href="#/privacy">Privacy Policy</a>
-            <a href="#/cookies">Cookies</a>
-            <a href="#/terms">Terms &amp; Conditions</a>
+            <a href="/property-guides">Property Guides</a>
+            <a href="/local-guides">Local Guides</a>
+            <a href="/market-insights">Market Insights</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/cookies">Cookies</a>
+            <a href="/terms">Terms &amp; Conditions</a>
           </div>
         </div>
       </div>
@@ -889,7 +946,7 @@ function ContentPage({ path }) {
           <p className="eyebrow">404 · Page not found</p>
           <h1>This page isn’t here.</h1>
           <p>The address may be incorrect, or the page may have moved.</p>
-          <a className="btn light" href="#/">Return to home</a>
+          <a className="btn light" href="/">Return to home</a>
         </section>
       </>
     );
@@ -923,9 +980,9 @@ function ContentPage({ path }) {
       {isSearchCategory ? (
         <section className="section">
           <div className="category-links" aria-label="Journal categories">
-            <a href="#/property-guides">Property Guides</a>
-            <a href="#/local-guides">Local Guides</a>
-            <a href="#/market-insights">Market Insights</a>
+            <a href="/property-guides">Property Guides</a>
+            <a href="/local-guides">Local Guides</a>
+            <a href="/market-insights">Market Insights</a>
           </div>
           <JournalCards
             items={
@@ -953,7 +1010,7 @@ function ContentPage({ path }) {
               <PropertyCard key={property.id} property={property} />
             ))}
           </div>
-          <a className="text-link section-action" href="#/property-search">
+          <a className="text-link section-action" href="/property-search">
             Search demonstration properties <span aria-hidden="true">↗</span>
           </a>
         </section>
@@ -967,9 +1024,9 @@ function ContentPage({ path }) {
             does not represent a real estate agency or offer a real property
             service.
           </p>
-          <a className="btn dark" href="#/valuation">Request a Valuation</a>
+          <a className="btn dark" href="/valuation">Request a Valuation</a>
           {path === '/let' && (
-            <a className="text-link section-action" href="#/letting-services">
+            <a className="text-link section-action" href="/letting-services">
               Explore Letting Services <span aria-hidden="true">↗</span>
             </a>
           )}
@@ -1045,7 +1102,7 @@ function PropertySearch({ params }) {
               : 'No demonstration listings match those search details. Try broadening your search.'}
           </p>
         )}
-        <a className="text-link section-action" href="#/buy">
+        <a className="text-link section-action" href="/buy">
           Browse all demonstration properties <span aria-hidden="true">↗</span>
         </a>
       </section>
@@ -1090,7 +1147,7 @@ function PropertyDetail({ id }) {
         </div>
         <div className="side-card">
           <p>Explore the demonstration enquiry journey.</p>
-          <a className="btn dark" href="#/contact">Make an enquiry</a>
+          <a className="btn dark" href="/contact">Make an enquiry</a>
         </div>
       </section>
     </>
