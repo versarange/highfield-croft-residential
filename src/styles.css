@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
-
 :root {
   --forest: #17231f;
   --ivory: #f5f1e9;
@@ -414,7 +412,7 @@ textarea {
   padding: 0 0 12px;
   border: 0;
   background: transparent;
-  color: #777;
+  color: #666;
   cursor: pointer;
   font-size: 12px;
 }
@@ -1062,7 +1060,7 @@ footer {
 }
 
 .optional {
-  color: #777;
+  color: #666;
   font-size: 8px;
 }
 
