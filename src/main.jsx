@@ -1140,4 +1140,6 @@ function formatPrice(price) {
   return `£${price.toLocaleString('en-GB')}`;
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+const rootElement = document.getElementById('root');
+rootElement.replaceChildren();
+createRoot(rootElement).render(<App />);

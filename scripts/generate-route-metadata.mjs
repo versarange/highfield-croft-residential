@@ -79,6 +79,18 @@ function renderMetadata(template, route, metadata) {
   return html;
 }
 
+function renderRoute(template, route, metadata) {
+  const rendered = renderMetadata(template, route, metadata);
+  if (route === '/') {
+    return rendered;
+  }
+
+  return rendered.replace(
+    /\s*<!-- STATIC_HOMEPAGE_SHELL_START -->[\s\S]*?<!-- STATIC_HOMEPAGE_SHELL_END -->/,
+    '',
+  );
+}
+
 function sitemapRoutes(sitemap) {
   return [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => {
     const url = new URL(match[1]);
@@ -125,17 +137,17 @@ for (const route of registryRoutes) {
   const directory = routeDirectory(route);
   await mkdir(directory, { recursive: true });
   const outputPath = path.join(directory, 'index.html');
-  if (route === '/') {
-    await writeFile(outputPath, renderMetadata(template, route, routeMetadata[route]));
-  } else {
-    await writeFile(outputPath, renderMetadata(template, route, routeMetadata[route]));
-  }
+  await writeFile(outputPath, renderRoute(template, route, routeMetadata[route]));
 
   const generated = await readFile(outputPath, 'utf8');
   const expectedTitle = `<title>${escapeAttribute(routeMetadata[route].title)}</title>`;
   const expectedCanonical = `href="${escapeAttribute(`${siteUrl}${route === '/' ? '/' : route}`)}"`;
   if (!generated.includes(expectedTitle) || !generated.includes(expectedCanonical)) {
     throw new Error(`Generated metadata validation failed: ${route}`);
+  }
+  const hasHomepageShell = generated.includes('id="static-homepage-shell"');
+  if (hasHomepageShell !== (route === '/')) {
+    throw new Error(`Homepage shell validation failed: ${route}`);
   }
 }
 
