@@ -4,7 +4,7 @@ import './styles.css';
 
 const demonstration =
   'Demonstration Project — Concept created by VersaRange Digital';
-const siteUrl = 'https://highfield-croft-residential-ueh1uxt0k.vercel.app';
+const siteUrl = 'https://highfield-croft-residential.vercel.app';
 
 const images = {
   hero: '/assets/property-imagery/hero-surrey.webp',
