@@ -626,6 +626,9 @@ function PropertyCard({ property }) {
             src={property.img}
             alt={`Illustrative demonstration image for ${property.name}`}
             loading="lazy"
+            decoding="async"
+            width="1200"
+            height="800"
           />
           <span>Demonstration property</span>
         </div>
@@ -679,7 +682,7 @@ function Why() {
 function EditorialCard({ title, text, img, alt, href }) {
   return (
     <a className="editorial-card" href={href}>
-      <img src={img} alt={alt} loading="lazy" />
+      <img src={img} alt={alt} loading="lazy" decoding="async" width="1200" height="800" />
       <div className="editorial-overlay" />
       <div className="editorial-copy">
         <p className="eyebrow">Highfield &amp; Croft</p>
@@ -695,7 +698,14 @@ function Areas() {
   return (
     <section className="areas section" aria-labelledby="areas-heading">
       <div className="area-image">
-        <img src={images.street} alt="Illustrative fictional street scene in Surrey" loading="lazy" />
+        <img
+          src={images.street}
+          alt="Illustrative fictional street scene in Surrey"
+          loading="lazy"
+          decoding="async"
+          width="1200"
+          height="800"
+        />
       </div>
       <div className="area-copy">
         <p className="eyebrow">Local perspective</p>
@@ -751,7 +761,14 @@ function JournalCards({ items }) {
       {items.map((item) => (
         <article className="journal-card" key={item.category}>
           <a href={item.href}>
-            <img src={item.img} alt={item.alt} loading="lazy" />
+            <img
+              src={item.img}
+              alt={item.alt}
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="800"
+            />
             <div>
               <p>{item.category}</p>
               <h3>{item.title}</h3>
@@ -1031,6 +1048,9 @@ function PropertyDetail({ id }) {
         <img
           src={property.img}
           alt={`Illustrative demonstration image for ${property.name}`}
+          decoding="async"
+          width="1200"
+          height="800"
         />
         <div>
           <p className="eyebrow">Fictional demonstration property</p>
