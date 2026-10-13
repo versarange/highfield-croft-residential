@@ -484,7 +484,7 @@ function Hero() {
           aria-hidden="true"
           tabIndex={-1}
         >
-          <source src="/assets/hero.mp4" type="video/mp4" />
+          <source src="/assets/hero.mp4" type="video/mp4" media="(min-width: 768px)" />
         </video>
         <div
           className="hero-fallback"
