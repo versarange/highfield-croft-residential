@@ -80,15 +80,27 @@ function renderMetadata(template, route, metadata) {
 }
 
 function renderRoute(template, route, metadata) {
-  const rendered = renderMetadata(template, route, metadata);
+  let rendered = renderMetadata(template, route, metadata);
   if (route === '/') {
+    const stylesheetPattern = /<link\s+rel="stylesheet"\s+crossorigin\s+href="([^"]+\.css)">/i;
+    const stylesheetMatch = rendered.match(stylesheetPattern);
+    if (!stylesheetMatch) {
+      throw new Error('Homepage stylesheet link missing from generated HTML.');
+    }
+
+    const stylesheetHref = stylesheetMatch[1];
+    rendered = rendered.replace(
+      stylesheetPattern,
+      `<link rel="preload" as="style" href="${stylesheetHref}" crossorigin onload="this.onload=null;this.rel='stylesheet'" />\n    <noscript><link rel="stylesheet" href="${stylesheetHref}" /></noscript>`,
+    );
     return rendered;
   }
 
-  return rendered.replace(
+  rendered = rendered.replace(
     /\s*<!-- STATIC_HOMEPAGE_SHELL_START -->[\s\S]*?<!-- STATIC_HOMEPAGE_SHELL_END -->/,
     '',
   );
+  return rendered.replace(/\s*<style id="critical-homepage-styles">[\s\S]*?<\/style>/, '');
 }
 
 function sitemapRoutes(sitemap) {
@@ -148,6 +160,14 @@ for (const route of registryRoutes) {
   const hasHomepageShell = generated.includes('id="static-homepage-shell"');
   if (hasHomepageShell !== (route === '/')) {
     throw new Error(`Homepage shell validation failed: ${route}`);
+  }
+  const hasCriticalStyles = generated.includes('id="critical-homepage-styles"');
+  const hasDeferredStylesheet = generated.includes('rel="preload" as="style"');
+  if (route === '/' && (!hasCriticalStyles || !hasDeferredStylesheet)) {
+    throw new Error('Homepage critical CSS validation failed.');
+  }
+  if (route !== '/' && (hasCriticalStyles || hasDeferredStylesheet)) {
+    throw new Error(`Non-homepage stylesheet validation failed: ${route}`);
   }
 }
 
