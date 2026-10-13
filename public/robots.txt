@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://highfield-croft-residential-ueh1uxt0k.vercel.app/sitemap.xml
+Sitemap: https://highfield-croft-residential.vercel.app/sitemap.xml
