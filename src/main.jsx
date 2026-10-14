@@ -491,18 +491,24 @@ function Hero() {
         >
           <source src="/assets/hero.mp4" type="video/mp4" media="(min-width: 768px)" />
         </video>
-        <img
-          className="hero-fallback"
-          src={images.hero}
-          srcSet={`${images.heroMobile} 800w, ${images.hero} 1600w`}
-          sizes="100vw"
-          alt=""
-          width="1600"
-          height="629"
-          fetchPriority="high"
-          decoding="async"
-          aria-hidden="true"
-        />
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcSet={images.heroMobile}
+          />
+          <img
+            className="hero-fallback"
+            src={images.hero}
+            srcSet={`${images.hero} 1600w`}
+            sizes="100vw"
+            alt=""
+            width="1600"
+            height="629"
+            fetchPriority="high"
+            decoding="async"
+            aria-hidden="true"
+          />
+        </picture>
       </div>
       <div className="hero-overlay" />
       <div className="hero-content">
