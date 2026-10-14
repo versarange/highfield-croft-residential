@@ -3,24 +3,31 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preload" href="/assets/property-imagery/hero-surrey.webp" as="image" fetchpriority="high" />
+    <link
+      rel="preload"
+      href="/assets/property-imagery/hero-surrey.webp"
+      imagesrcset="/assets/property-imagery/hero-surrey-mobile.webp 800w, /assets/property-imagery/hero-surrey.webp 1600w"
+      imagesizes="100vw"
+      as="image"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=optional"
       as="style"
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=optional"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=optional"
       />
     </noscript>
     <style id="critical-homepage-styles">
@@ -57,8 +64,8 @@
       .hero-media,.hero-media video,.hero-fallback{position:absolute;inset:0;width:100%;height:100%}
       .hero-media{background:var(--forest)}
       .hero-media video,.hero-fallback{object-fit:cover}
-      .hero-fallback{z-index:0;background-position:center;background-size:cover}
-      .hero-media video{z-index:1}
+      .hero-fallback{z-index:1}
+      .hero-media video{z-index:2}
       .hero-overlay{position:absolute;z-index:2;inset:0;background:linear-gradient(90deg,rgb(15 24 20 / 68%),rgb(15 24 20 / 18%) 65%,rgb(15 24 20 / 22%))}
       .hero-content{position:relative;z-index:3;max-width:850px;padding:7vw 7vw 8vw}
       .eyebrow{margin:0 0 18px;font-size:10px;letter-spacing:.22em;opacity:.82;text-transform:uppercase}
@@ -72,7 +79,7 @@
       .light-text{color:var(--white)}
       .hero-scroll{position:absolute;z-index:3;right:5vw;bottom:34px;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
       @media (max-width:1100px){.site-header-main{padding-right:4vw;padding-left:4vw}.utility-bar{padding-right:4vw;padding-left:4vw}.nav{gap:17px}.nav .nav-cta{padding:10px 12px}}
-      @media (max-width:760px){.site-header-main{height:74px;padding:0 5vw}.utility-bar{min-height:30px;padding:0 5vw}.brand span{font-size:18px}.menu-btn{display:block;min-width:48px;min-height:44px;padding:12px 0 12px 12px}.nav{position:absolute;top:104px;right:0;left:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 5vw 24px;border-bottom:1px solid var(--stone);background:var(--ivory)}.nav.open{display:flex}.nav>a{padding:12px 0}.nav .nav-cta{margin-top:8px;padding:12px;text-align:center}.hero{height:700px;min-height:0}.hero-media video,.hero-fallback{object-position:60% center}.hero-content{padding:10vw 7vw 18vw}.hero h1{font-size:clamp(52px,11vw,68px)}.hero-content>p:not(.eyebrow){font-size:13px}.hero-scroll{display:none}}
+      @media (max-width:760px){.site-header-main{height:74px;padding:0 5vw}.utility-bar{min-height:30px;padding:0 5vw}.brand span{font-size:18px}.menu-btn{display:block;min-width:48px;min-height:44px;padding:12px 0 12px 12px}.nav{position:absolute;top:104px;right:0;left:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px 5vw 24px;border-bottom:1px solid var(--stone);background:var(--ivory)}.nav.open{display:flex}.nav>a{padding:12px 0}.nav .nav-cta{margin-top:8px;padding:12px;text-align:center}.hero{height:700px;min-height:0}.hero-media video{display:none}.hero-fallback{object-position:60% center}.hero-content{padding:10vw 7vw 18vw}.hero h1{font-size:clamp(52px,11vw,68px)}.hero-content>p:not(.eyebrow){font-size:13px}.hero-scroll{display:none}}
     </style>
     <meta name="theme-color" content="#17231F" />
     <meta
@@ -142,11 +149,18 @@
           <div class="demo-bar">Demonstration Project — Concept created by VersaRange Digital</div>
           <section class="hero" aria-labelledby="static-hero-heading">
             <div class="hero-media">
-              <div
+              <img
                 class="hero-fallback"
-                style="background-image: url('/assets/property-imagery/hero-surrey.webp')"
+                src="/assets/property-imagery/hero-surrey.webp"
+                srcset="/assets/property-imagery/hero-surrey-mobile.webp 800w, /assets/property-imagery/hero-surrey.webp 1600w"
+                sizes="100vw"
+                alt=""
+                width="1600"
+                height="629"
+                fetchpriority="high"
+                decoding="async"
                 aria-hidden="true"
-              ></div>
+              />
             </div>
             <div class="hero-overlay"></div>
             <div class="hero-content">

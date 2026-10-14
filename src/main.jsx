@@ -5,6 +5,7 @@ import { demonstration, getRouteMetadata, siteUrl } from './routeMetadata';
 
 const images = {
   hero: '/assets/property-imagery/hero-surrey.webp',
+  heroMobile: '/assets/property-imagery/hero-surrey-mobile.webp',
   vicarage:
     '/assets/property-imagery/vicarage-guildford.webp',
   chapel:
@@ -13,6 +14,7 @@ const images = {
     '/assets/property-imagery/cottage-cranleigh.webp',
   interior:
     '/assets/property-imagery/surrey-interior.webp',
+  interiorSmall: '/assets/property-imagery/surrey-interior-600.webp',
   garden:
     '/assets/property-imagery/surrey-garden.webp',
   street:
@@ -55,6 +57,7 @@ const journal = [
     title: 'Preparing a home for its next chapter',
     text: 'A calm, practical guide to presenting a property for sale or letting.',
     img: images.interior,
+    srcSet: `${images.interiorSmall} 600w, ${images.interior} 1200w`,
     alt: 'Illustrative interior of a fictional Surrey home',
     href: '/property-guides',
   },
@@ -480,15 +483,24 @@ function Hero() {
           muted
           loop
           playsInline
-          poster={images.hero}
+          poster={images.heroMobile}
+          width="1600"
+          height="629"
           aria-hidden="true"
           tabIndex={-1}
         >
           <source src="/assets/hero.mp4" type="video/mp4" media="(min-width: 768px)" />
         </video>
-        <div
+        <img
           className="hero-fallback"
-          style={{ backgroundImage: `url("${images.hero}")` }}
+          src={images.hero}
+          srcSet={`${images.heroMobile} 800w, ${images.hero} 1600w`}
+          sizes="100vw"
+          alt=""
+          width="1600"
+          height="629"
+          fetchPriority="high"
+          decoding="async"
           aria-hidden="true"
         />
       </div>
@@ -680,9 +692,21 @@ function Why() {
 }
 
 function EditorialCard({ title, text, img, alt, href }) {
+  const srcSet = img === images.interior
+    ? `${images.interiorSmall} 600w, ${images.interior} 1200w`
+    : undefined;
   return (
     <a className="editorial-card" href={href}>
-      <img src={img} alt={alt} loading="lazy" decoding="async" width="1200" height="800" />
+      <img
+        src={img}
+        srcSet={srcSet}
+        sizes={srcSet ? '(max-width: 760px) 100vw, 33vw' : undefined}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        width="1200"
+        height="800"
+      />
       <div className="editorial-overlay" />
       <div className="editorial-copy">
         <p className="eyebrow">Highfield &amp; Croft</p>
@@ -763,6 +787,8 @@ function JournalCards({ items }) {
           <a href={item.href}>
             <img
               src={item.img}
+              srcSet={item.srcSet}
+              sizes={item.srcSet ? '(max-width: 760px) 100vw, 33vw' : undefined}
               alt={item.alt}
               loading="lazy"
               decoding="async"
