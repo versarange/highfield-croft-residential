@@ -1,8 +1,10 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import {
   demonstration,
+  notFoundMetadata,
   routeMetadata,
   siteUrl,
 } from '../src/routeMetadata.js';
@@ -10,6 +12,8 @@ import {
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDirectory = path.join(projectRoot, 'dist');
 const templatePath = path.join(distDirectory, 'index.html');
+const serverEntry = path.join(projectRoot, 'dist-server', 'entry-server.js');
+const { render } = await import(pathToFileURL(serverEntry).href);
 const sitemapPath = path.join(projectRoot, 'public', 'sitemap.xml');
 
 function escapeAttribute(value) {
@@ -79,28 +83,90 @@ function renderMetadata(template, route, metadata) {
   return html;
 }
 
-function renderRoute(template, route, metadata) {
-  let rendered = renderMetadata(template, route, metadata);
-  if (route === '/') {
-    const stylesheetPattern = /<link\s+rel="stylesheet"\s+crossorigin\s+href="([^"]+\.css)">/i;
-    const stylesheetMatch = rendered.match(stylesheetPattern);
-    if (!stylesheetMatch) {
-      throw new Error('Homepage stylesheet link missing from generated HTML.');
-    }
+const shellPattern = /\s*<!-- STATIC_HOMEPAGE_SHELL_START -->[\s\S]*?<!-- STATIC_HOMEPAGE_SHELL_END -->/;
+const criticalStylePattern = /\s*<style id="critical-homepage-styles">[\s\S]*?<\/style>/;
+const heroPreloadPattern = /\s*<link\s+rel="preload"[^>]*hero-surrey[^>]*\/>/g;
+const jsonLdPattern = /<script type="application\/ld\+json">[\s\S]*?<\/script>/;
 
-    const stylesheetHref = stylesheetMatch[1];
-    rendered = rendered.replace(
-      stylesheetPattern,
-      `<link rel="preload" as="style" href="${stylesheetHref}" crossorigin onload="this.onload=null;this.rel='stylesheet'" />\n    <noscript><link rel="stylesheet" href="${stylesheetHref}" /></noscript>`,
-    );
-    return rendered;
+function stripShell(html) {
+  return html.replace(shellPattern, '').replace(criticalStylePattern, '');
+}
+
+function injectBody(html, body) {
+  const rootPattern = /<div id="root">\s*<\/div>/;
+  if (!rootPattern.test(html)) {
+    throw new Error('Empty root element not found in template.');
   }
+  return html.replace(rootPattern, () => `<div id="root">${body}</div>`);
+}
 
-  rendered = rendered.replace(
-    /\s*<!-- STATIC_HOMEPAGE_SHELL_START -->[\s\S]*?<!-- STATIC_HOMEPAGE_SHELL_END -->/,
-    '',
+function jsonLdFor(route, metadata) {
+  const url = `${siteUrl}${route === '/' ? '/' : route}`;
+  const name = metadata.title.split(' | ')[0];
+  const site = {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    name: 'Highfield & Croft Residential',
+    url: `${siteUrl}/`,
+    description:
+      'A fictional property concept for Guildford and Surrey. Demonstration Project — Concept created by VersaRange Digital.',
+    inLanguage: 'en-GB',
+  };
+  if (route === '/') {
+    return { '@context': 'https://schema.org', ...site };
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      site,
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name,
+        description: metadata.description,
+        inLanguage: 'en-GB',
+        isPartOf: { '@id': `${siteUrl}/#website` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+function renderRoute(template, route, metadata) {
+  let html = renderMetadata(stripShell(template), route, metadata);
+  html = html.replace(
+    jsonLdPattern,
+    () =>
+      `<script type="application/ld+json">\n${JSON.stringify(jsonLdFor(route, metadata), null, 2)}\n    </script>`,
   );
-  return rendered.replace(/\s*<style id="critical-homepage-styles">[\s\S]*?<\/style>/, '');
+  if (route !== '/') {
+    html = html.replace(heroPreloadPattern, '');
+  }
+  return injectBody(html, render(route));
+}
+
+function renderNotFound(template) {
+  let html = stripShell(template);
+  const title = escapeAttribute(notFoundMetadata.title);
+  const description = escapeAttribute(notFoundMetadata.description);
+  html = html
+    .replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="description" content="${description}" />\n    <meta name="robots" content="noindex" />`,
+    )
+    .replace(/\s*<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, '')
+    .replace(/\s*<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, '')
+    .replace(jsonLdPattern, '')
+    .replace(heroPreloadPattern, '');
+  return injectBody(html, render('/__not-found'));
 }
 
 function sitemapRoutes(sitemap) {
@@ -157,18 +223,21 @@ for (const route of registryRoutes) {
   if (!generated.includes(expectedTitle) || !generated.includes(expectedCanonical)) {
     throw new Error(`Generated metadata validation failed: ${route}`);
   }
-  const hasHomepageShell = generated.includes('id="static-homepage-shell"');
-  if (hasHomepageShell !== (route === '/')) {
-    throw new Error(`Homepage shell validation failed: ${route}`);
+  if (!generated.includes('<h1')) {
+    throw new Error(`No <h1> in generated HTML: ${route}`);
   }
-  const hasCriticalStyles = generated.includes('id="critical-homepage-styles"');
-  const hasDeferredStylesheet = generated.includes('rel="preload" as="style"');
-  if (route === '/' && (!hasCriticalStyles || !hasDeferredStylesheet)) {
-    throw new Error('Homepage critical CSS validation failed.');
+  if (generated.includes('id="static-homepage-shell"') || generated.includes('id="critical-homepage-styles"')) {
+    throw new Error(`Old homepage shell still present: ${route}`);
   }
-  if (route !== '/' && (hasCriticalStyles || hasDeferredStylesheet)) {
-    throw new Error(`Non-homepage stylesheet validation failed: ${route}`);
+  if (!generated.includes(demonstration)) {
+    throw new Error(`Disclaimer missing from page body: ${route}`);
   }
 }
 
-console.log(`Generated and validated ${registryRoutes.length} route metadata files.`);
+const notFoundHtml = renderNotFound(template);
+if (!notFoundHtml.includes('noindex') || !notFoundHtml.includes('<h1')) {
+  throw new Error('404 page validation failed.');
+}
+await writeFile(path.join(distDirectory, '404.html'), notFoundHtml);
+
+console.log(`Generated and validated ${registryRoutes.length} prerendered routes plus 404.html.`);
