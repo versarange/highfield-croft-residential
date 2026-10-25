@@ -485,7 +485,6 @@ function Hero() {
           muted
           loop
           playsInline
-          poster={images.heroMobile}
           width="1600"
           height="629"
           aria-hidden="true"
